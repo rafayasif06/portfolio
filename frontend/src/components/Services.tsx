@@ -21,7 +21,7 @@ export default function Services() {
             start: 'top top',
             end: () => `+=${distance() * 2.5}`, // 2.5x the scroll per pixel moved = slower slide
             pin: true,
-            scrub: 3, // cards ease into place 2s behind the scrollbar
+            scrub: 0.8, // cards ease into place just behind the scrollbar
             anticipatePin: 1, // avoids a small jump when the pin starts
             invalidateOnRefresh: true, // recalculate on window resize
           },
@@ -43,7 +43,7 @@ export default function Services() {
                 containerAnimation: move, // positions are measured along the sideways movement
                 start: 'left 105%',
                 end: 'left 45%',
-                scrub: 1.5,
+                scrub: 0.8,
               },
             },
           )
@@ -87,7 +87,7 @@ export default function Services() {
         {services.map((service, i) => (
           <article
             key={service.title}
-            className="service-card group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-card p-8 transition-colors hover:border-primary/60 hover:bg-card-hover lg:h-[470px] lg:w-[460px]"
+            className="service-card group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-card/60 p-8 transition-colors hover:border-primary/60 hover:bg-card-hover/70 lg:h-[470px] lg:w-[460px]"
           >
             {/* Red glow that appears on hover */}
             <div

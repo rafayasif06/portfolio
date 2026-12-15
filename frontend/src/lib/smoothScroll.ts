@@ -3,7 +3,9 @@ import { gsap, ScrollTrigger } from './gsap'
 
 // Smooth (eased) page scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync
 export function startSmoothScroll() {
-  const lenis = new Lenis({ lerp: 0.05, wheelMultiplier: 0.7, touchMultiplier: 0.8 }) // lower lerp = softer glide; lower multiplier = less distance per wheel tick
+  // lerp: how quickly the page catches up with the wheel (lower = softer, but below ~0.07 it feels laggy)
+  // wheelMultiplier: distance per wheel tick
+  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.85 })
 
   lenis.on('scroll', ScrollTrigger.update)
   const tick = (time: number) => lenis.raf(time * 1000)
@@ -17,7 +19,7 @@ export function startSmoothScroll() {
     const target = document.querySelector(link.hash || '#top')
     if (!target) return
     e.preventDefault()
-    lenis.scrollTo(link.hash === '#top' ? 0 : (target as HTMLElement), { duration: 2.2 })
+    lenis.scrollTo(link.hash === '#top' ? 0 : (target as HTMLElement), { duration: 1.6 })
     history.replaceState(null, '', link.hash)
   }
   document.addEventListener('click', onClick)

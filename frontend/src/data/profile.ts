@@ -9,8 +9,8 @@ export const navLinks = [
 ]
 
 export const hero = {
-  name: 'Muhammad Rafay Bin Asif',
-  role: [ 'Full-Stack', 'Developer'],
+  name: ['Muhammad Rafay', 'Bin Asif'], // one entry per headline line
+  role: 'Full-Stack Developer',
   tagline: 'Building interactive web apps with smooth animations and solid backends.',
   location: 'Bahawalpur, Pakistan',
   education: 'BS Computer Science, IUB',

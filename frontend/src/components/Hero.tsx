@@ -1,6 +1,9 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { hero } from '../data/profile'
+import { noise } from '../lib/noise'
+import GradientFlow from './GradientFlow'
+import photo from '../assets/rafay.webp'
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -13,7 +16,7 @@ export default function Hero() {
         // 1. Intro: headline lines slide up out of their masks, then the rest fades in
         gsap
           .timeline({ defaults: { ease: 'power4.out' } })
-          .from('.hero-line', { yPercent: 110, duration: 1.1, stagger: 0.12 })
+          .from('.hero-line', { yPercent: 130, duration: 1.1, stagger: 0.12 })
           .from('.hero-fade', { y: 20, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=0.6')
 
         // 2. On scroll: the card shrinks and its content drifts up while the next section arrives
@@ -21,13 +24,13 @@ export default function Hero() {
           scale: 0.9,
           borderRadius: 48,
           ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1.5 },
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 },
         })
         gsap.to('.hero-content', {
           yPercent: -25,
           opacity: 0,
           ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1.5 },
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 },
         })
       })
     },
@@ -35,29 +38,34 @@ export default function Hero() {
   )
 
   return (
-    <section id="top" ref={root} className="h-screen p-3 sm:p-4">
-      {/* Rounded red-to-black card, inspired by the nestjs.com hero */}
-      <div className="hero-card relative flex h-full overflow-hidden rounded-3xl bg-[radial-gradient(120%_90%_at_0%_0%,#ea2845_0%,#7a1020_35%,#050303_75%)]">
-        <div className="hero-content relative mx-auto flex w-full max-w-6xl flex-col justify-end px-6 pb-12 pt-28 sm:px-10">
-          <p className="hero-fade flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold uppercase tracking-[0.2em] text-white/70">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 normal-case tracking-normal text-white">
-              <span className="size-1.5 rounded-full bg-primary-soft" />
-              Hello, world
-            </span>
-            I&apos;m {hero.name}
-          </p>
+    <section id="top" ref={root} className="flex min-h-screen p-3 sm:p-4">
+      {/* Dark rounded card: slowly flowing red light with fine grain (CSS gradient = fallback) */}
+      <div className="hero-card relative flex flex-1 overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(90%_80%_at_100%_0%,#5c0c19_0%,#22060b_45%,#050303_80%)]">
+        <GradientFlow className="absolute inset-0 size-full" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-overlay" style={{ backgroundImage: noise }} />
 
-          <h1 className="mt-4 text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.95] tracking-tight">
-            {hero.role.map((line) => (
-              <span key={line} className="block overflow-hidden">
-                <span className="hero-line block">{line}</span>
-              </span>
-            ))}
-          </h1>
-
-          <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="hero-content relative mx-auto flex w-full max-w-6xl flex-col justify-end px-6 pb-8 pt-24 sm:px-10">
+          {/* Text on the left, framed portrait on the right (above the text on phones) */}
+          <div className="my-auto grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-12">
             <div>
-              <p className="hero-fade max-w-md text-lg text-white/75">{hero.tagline}</p>
+              <p className="hero-fade inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-sm font-semibold">
+                <span className="size-1.5 rounded-full bg-primary" />
+                Hello, World
+              </p>
+
+              <h1 className="mt-4 text-[clamp(2.1rem,9vw,5.25rem)] font-extrabold leading-[0.95] tracking-tight lg:whitespace-nowrap lg:text-[min(5.4vw,4.4rem)]">
+                {hero.name.map((line) => (
+                  <span key={line} className="-mb-[0.2em] block overflow-hidden pb-[0.2em]">
+                    <span className="hero-line block">{line}</span>
+                  </span>
+                ))}
+              </h1>
+              <p className="hero-fade mt-6 flex items-center gap-4 text-xl font-semibold text-primary sm:text-2xl">
+                <span aria-hidden className="h-px w-10 bg-primary" />
+                {hero.role}
+              </p>
+              <p className="hero-fade mt-5 max-w-md text-lg text-white/75">{hero.tagline}</p>
+
               <div className="hero-fade mt-6 flex flex-wrap gap-3">
                 <a
                   href="#contact"
@@ -76,19 +84,30 @@ export default function Hero() {
               </div>
             </div>
 
-            <dl className="hero-fade grid grid-cols-3 gap-6 border-t border-white/15 pt-5 text-sm lg:w-[480px]">
-              {[
-                ['Based in', hero.location],
-                ['Education', hero.education],
-                ['Languages', hero.languages],
-              ].map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-white/50">{label}</dt>
-                  <dd className="mt-1 font-semibold">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            {/* Double glass frame, same style as the project screenshots */}
+            <div className="hero-fade order-first w-fit rounded-[20px] border border-white/20 bg-white/10 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_30px_60px_rgba(0,0,0,0.45)] lg:order-none lg:justify-self-center lg:rounded-[28px] lg:p-3">
+              <img
+                src={photo}
+                alt={hero.name.join(' ')}
+                width={960}
+                height={1280}
+                className="aspect-[4/5] h-36 w-auto rounded-[14px] border border-black/40 object-cover object-[50%_25%] lg:h-[min(50vh,25rem)] lg:rounded-[18px]"
+              />
+            </div>
           </div>
+
+          <dl className="hero-fade mt-8 grid grid-cols-3 gap-6 border-t border-white/15 pt-5 text-sm">
+            {[
+              ['Based in', hero.location],
+              ['Education', hero.education],
+              ['Languages', hero.languages],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-white/50">{label}</dt>
+                <dd className="mt-1 font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

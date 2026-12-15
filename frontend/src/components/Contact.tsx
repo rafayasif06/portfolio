@@ -13,7 +13,7 @@ export default function Contact() {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap
           .timeline({ scrollTrigger: { trigger: root.current, start: 'top 65%' } })
-          .from('.ct-line', { yPercent: 110, duration: 1.8, ease: 'power4.out', stagger: 0.2 })
+          .from('.ct-line', { yPercent: 130, duration: 1.8, ease: 'power4.out', stagger: 0.2 })
           .from('.ct-fade', { y: 30, opacity: 0, duration: 1.6, ease: 'power2.out', stagger: 0.15 }, '-=1')
       })
 
@@ -21,7 +21,7 @@ export default function Contact() {
       gsap.fromTo('.ct-glow', { yPercent: 30 }, {
         yPercent: -20,
         ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 2 },
+        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
       })
     },
     { scope: root },
@@ -29,7 +29,7 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-28 sm:px-4 sm:pt-36">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface px-6 py-20 sm:px-14 sm:py-28">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface/60 px-6 py-20 sm:px-14 sm:py-28">
         <div
           aria-hidden
           className="ct-glow pointer-events-none absolute -bottom-1/2 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/30 blur-[140px]"
@@ -39,7 +39,7 @@ export default function Contact() {
           <p className="ct-fade text-base font-semibold uppercase tracking-[0.2em] text-primary">// Contact</p>
           <h2 className="mt-4 text-[clamp(2.75rem,7vw,6rem)] font-extrabold leading-[0.95] tracking-tight">
             {headline.map((line) => (
-              <span key={line} className="block overflow-hidden pb-1">
+              <span key={line} className="-mb-[0.2em] block overflow-hidden pb-[0.2em]">
                 <span className="ct-line block">{line}</span>
               </span>
             ))}

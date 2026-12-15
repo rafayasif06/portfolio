@@ -19,29 +19,30 @@ export default function Workflow() {
         gsap.set(steps.slice(1), { autoAlpha: 0, y: 60 })
 
         const tl = gsap.timeline({
-          defaults: { ease: 'power2.inOut', duration: 1 },
+          defaults: { ease: 'power2.inOut', duration: 0.6 },
           scrollTrigger: {
             trigger: root.current,
             start: 'top top',
-            end: () => `+=${window.innerHeight * 1.3 * last}`, // ~1.3 screens of scrolling per step
+            end: () => `+=${window.innerHeight * 1.2 * last}`, // ~1.2 screens of scrolling per step
             pin: true,
-            scrub: 2,
+            scrub: 0.8,
             anticipatePin: 1,
-            // Settle on the nearest step when the user stops scrolling
-            snap: { snapTo: 1 / last, duration: { min: 0.6, max: 1.4 }, ease: 'power2.inOut' },
             invalidateOnRefresh: true,
           },
         })
 
         steps.forEach((step, i) => {
           if (i === 0) return
-          const at = i - 1
+          // Each step rests for 0.4, then changes over 0.6. The rest replaces snapping,
+          // so the page never moves on its own.
+          const at = i - 1 + 0.4
           tl.to(steps[i - 1], { autoAlpha: 0, y: -60 }, at)
             .to(step, { autoAlpha: 1, y: 0 }, at)
             .to('.wf-numbers', { yPercent: (-100 / workflow.length) * i }, at) // big number rolls up
             .to(segments[i], { scaleX: 1 }, at)
             .to(`.wf-label-${i}`, { color: '#ffffff' }, at)
         })
+        tl.to({}, { duration: 0.4 }) // rest on the last step before the section lets go
       })
 
       // Mobile / tablet: a simple list where each step fades up
@@ -85,7 +86,7 @@ export default function Workflow() {
             {workflow.map((step, i) => (
               <li
                 key={step.title}
-                className="wf-step rounded-3xl border border-line bg-card p-8 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
+                className="wf-step rounded-3xl border border-white/10 bg-card/60 p-8 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
               >
                 <span className="font-mono text-sm text-primary-soft">
                   Step {pad(i + 1)} / {pad(workflow.length)}

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useTransform, type MotionValue } from 'motion/react'
 import { gsap } from '../lib/gsap'
+import { noise } from '../lib/noise'
 import type { projects } from '../data/profile'
 
 type Project = (typeof projects)[number]
@@ -12,10 +13,6 @@ const tones = {
   red: 'linear-gradient(135deg, #8f1426 0%, #c4223b 50%, #8f1426 100%)',
   dark: 'linear-gradient(135deg, #111111 0%, #202020 50%, #111111 100%)',
 }
-
-// Tiny SVG noise texture for the grainy look
-const noise =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
 
 type Props = {
   project: Project
@@ -33,16 +30,21 @@ export default function ProjectCard({ project, covered }: Props) {
 
   const showcase = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
+  const light = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
   // White circle that follows the mouse over the screenshot area (replaces the normal cursor)
   // (plain event handlers: they only run on mouse events, never during render)
   function move(e: React.MouseEvent<HTMLDivElement>) {
     const box = e.currentTarget.getBoundingClientRect()
-    gsap.to(cursor.current, { x: e.clientX - box.left, y: e.clientY - box.top, duration: 0.35, ease: 'power3.out' })
+    const x = e.clientX - box.left
+    const y = e.clientY - box.top
+    gsap.to(cursor.current, { x, y, duration: 0.35, ease: 'power3.out' })
+    gsap.to(light.current, { x, y, duration: 0.9, ease: 'power3.out' }) // the glow trails behind the cursor
   }
   function show(visible: boolean) {
     gsap.to(cursor.current, { scale: visible ? 1 : 0, duration: 0.3, ease: 'power3.out' })
+    gsap.to(light.current, { opacity: visible ? 1 : 0, duration: 0.6 })
   }
 
   const columns = [
@@ -67,6 +69,15 @@ export default function ProjectCard({ project, covered }: Props) {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,255,255,0.55),transparent_38%)]"
+        />
+        {/* Glow that follows the mouse. These cards are solid, so the page light can't show through. */}
+        <div
+          ref={light}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 -ml-80 -mt-80 size-[40rem] rounded-full opacity-0"
+          style={{
+            background: `radial-gradient(closest-side, ${project.tone === 'red' ? 'rgba(255,150,150,0.45)' : 'rgba(234,40,69,0.5)'}, transparent)`,
+          }}
         />
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.085]" style={{ backgroundImage: noise }} />
 

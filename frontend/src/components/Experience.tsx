@@ -30,7 +30,7 @@ export default function Experience() {
           {
             scaleY: 1,
             ease: 'none',
-            scrollTrigger: { trigger: '.exp-list', start: 'top 75%', end: 'bottom 55%', scrub: 2 },
+            scrollTrigger: { trigger: '.exp-list', start: 'top 75%', end: 'bottom 55%', scrub: 0.8 },
           },
         )
 
@@ -75,7 +75,7 @@ export default function Experience() {
           {experience.map((job) => (
             <li key={job.company} className="exp-item relative">
               <span aria-hidden className="exp-dot absolute -left-10 top-8 size-[15px] rounded-full border-2 border-bg bg-dim" />
-              <article className="exp-card rounded-3xl border border-line bg-card p-7 transition-colors hover:border-primary/50 sm:p-8">
+              <article className="exp-card rounded-3xl border border-white/10 bg-card/60 p-7 transition-colors hover:border-primary/50 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-2xl font-bold">{job.role}</h3>

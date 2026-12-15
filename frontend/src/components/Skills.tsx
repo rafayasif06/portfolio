@@ -1,10 +1,6 @@
 import { useRef } from 'react'
-import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
+import { gsap, useGSAP } from '../lib/gsap'
 import { skills } from '../data/profile'
-
-const allSkills = skills.flatMap((g) => g.items)
-const half = Math.ceil(allSkills.length / 2)
-const rows = [allSkills.slice(0, half), allSkills.slice(half)]
 
 export default function Skills() {
   const root = useRef<HTMLElement>(null)
@@ -14,30 +10,6 @@ export default function Skills() {
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Two endless marquee rows moving in opposite directions.
-        // Each row's content is duplicated, so moving it by -50% loops seamlessly.
-        const loops = gsap.utils.toArray<HTMLElement>('.sk-row').map((row, i) =>
-          gsap.fromTo(
-            row,
-            { xPercent: i === 0 ? 0 : -50 },
-            { xPercent: i === 0 ? -50 : 0, duration: 40, ease: 'none', repeat: -1 },
-          ),
-        )
-
-        // Scrolling speeds the rows up (and reverses them when scrolling up), then they ease back
-        let direction = 1
-        ScrollTrigger.create({
-          trigger: root.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          onUpdate: (self) => {
-            direction = self.direction
-            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 600, 2.5)
-            loops.forEach((loop) => gsap.to(loop, { timeScale: boost * direction, duration: 0.8, overwrite: true }))
-            gsap.to(loops, { timeScale: direction, duration: 2.5, delay: 0.5, ease: 'power2.out' })
-          },
-        })
-
         // Skill group cards rise in one after another
         gsap.from('.sk-card', {
           y: 50,
@@ -59,26 +31,6 @@ export default function Skills() {
         <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">Tools I work with</h2>
       </div>
 
-      {/* Marquee rows (decorative: the same skills are listed in the grid below) */}
-      <div aria-hidden className="mt-14 space-y-4 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        {rows.map((row, r) => (
-          <div key={r} className="overflow-hidden">
-            <div className="sk-row flex w-max">
-              {[...row, ...row].map((skill, i) => (
-                <span
-                  key={i}
-                  className={`mr-4 shrink-0 rounded-full border px-6 py-3 text-lg font-semibold sm:text-2xl ${
-                    r === 0 ? 'border-white/10 bg-card text-white' : 'border-primary/30 bg-primary/10 text-primary-soft'
-                  }`}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
       {/* Grouped skills grid: even 3-column cards on a dotted background */}
       <div className="relative mx-auto mt-16 max-w-6xl px-6">
         <div
@@ -89,7 +41,7 @@ export default function Skills() {
           {skills.map((g, i) => (
             <article
               key={g.group}
-              className="sk-card group relative h-full overflow-hidden rounded-2xl border border-line bg-surface/90 p-6 backdrop-blur-sm transition-colors duration-500 hover:border-primary/50 sm:p-7"
+              className="sk-card group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-6 transition-colors duration-500 hover:border-primary/50 sm:p-7"
             >
               <div
                 aria-hidden
