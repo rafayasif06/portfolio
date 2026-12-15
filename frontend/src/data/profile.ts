@@ -52,8 +52,20 @@ export const services: { title: string; description: string; points?: string[]; 
   },
 ]
 
-// Most recent first. End dates not confirmed yet, so only start dates are shown.
+// Most recent first. Where the end date is not confirmed yet, only the start date is shown.
 export const experience = [
+  {
+    role: 'AI Automation & Web Scraping',
+    company: 'Freelance',
+    date: 'Jan 2025 ',
+    points: [
+      'Web scrapers that turn website data into clean, structured datasets',
+      'Data cleaning and export to CSV, Excel or JSON',
+      'Python scripts that automate repetitive tasks',
+      'Connecting apps and services through REST APIs',
+    ],
+    tags: ['Python', 'Playwright', 'BeautifulSoup', 'Pandas', 'FastAPI', 'REST APIs'],
+  },
   {
     role: 'Software Engineer',
     company: 'SoftBuses',
@@ -71,8 +83,8 @@ export const experience = [
     role: 'Full Stack Developer (freelance)',
     company: 'Upwork | Fiverr',
     date: 'Sep 2024',
-    points: ['Freelance projects in full-stack development, web scraping and automation'],
-    tags: ['Full-Stack', 'Web Scraping', 'Automation'],
+    points: ['Freelance full-stack web development projects'],
+    tags: ['Full-Stack', 'Web Development'],
   },
 ]
 

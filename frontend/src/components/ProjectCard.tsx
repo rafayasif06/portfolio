@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { motion, useTransform, type MotionValue } from 'motion/react'
 import { gsap } from '../lib/gsap'
 import type { projects } from '../data/profile'
 
@@ -16,7 +17,20 @@ const tones = {
 const noise =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
 
-export default function ProjectCard({ project, index, total }: { project: Project; index: number; total: number }) {
+type Props = {
+  project: Project
+  covered: MotionValue<number> // 0 to 1: how far the next card has slid over this one
+}
+
+export default function ProjectCard({ project, covered }: Props) {
+  // As the next card covers this one, it shrinks, tilts back and darkens
+  const scale = useTransform(covered, [0, 1], [1, 0.8])
+  const rotateX = useTransform(covered, [0, 1], [0, 8])
+  const rotateY = useTransform(covered, [0, 1], [0, -2])
+  const shade = useTransform(covered, [0, 1], [0, 0.55])
+  // Fades out at the very end, so its tilted corners don't poke out behind the next card
+  const opacity = useTransform(covered, [0.7, 0.93], [1, 0])
+
   const showcase = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -38,9 +52,9 @@ export default function ProjectCard({ project, index, total }: { project: Projec
   ]
 
   return (
-    <article
-      className="project-card relative flex h-[calc(100vh-48px)] origin-top flex-col overflow-hidden rounded-[24px] [backface-visibility:hidden] [will-change:transform] sm:h-[calc(100vh-80px)]"
-      style={{ background: tones[project.tone] }}
+    <motion.article
+      className="project-card relative flex h-[calc(100vh-48px)] flex-col overflow-hidden rounded-[24px] [backface-visibility:hidden] [will-change:transform] sm:h-[calc(100vh-80px)]"
+      style={{ background: tones[project.tone], scale, rotateX, rotateY, opacity, transformOrigin: '50% 0%' }}
     >
       {/* Top: title, description and framed screenshot */}
       <div
@@ -56,17 +70,14 @@ export default function ProjectCard({ project, index, total }: { project: Projec
         />
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.085]" style={{ backgroundImage: noise }} />
 
-        <div className="relative z-10 flex h-full flex-col items-center px-6 pt-10 text-center sm:px-16 sm:pt-14">
-          <span className="font-mono text-xs text-white/60">
-            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </span>
-          <h3 className="mt-2 text-5xl tracking-tight sm:text-7xl">{project.name}</h3>
-          <p className="mt-5 max-w-2xl font-mono text-sm leading-relaxed text-white/90 sm:text-base">
+        <div className="relative z-10 flex h-full flex-col items-center px-6 pt-10 text-center sm:px-16">
+          <h3 className="text-5xl tracking-tight sm:text-7xl">{project.name}</h3>
+          <p className="mt-3 max-w-2xl font-mono text-sm leading-relaxed text-white/90 sm:text-base">
             {project.description || domain(project.url)}
           </p>
 
           {/* Double glass frame around the screenshot, cut off by the bottom panel */}
-          <div className="mt-10 w-full max-w-4xl rounded-t-[28px] border border-b-0 border-white/20 bg-white/10 p-2 pb-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] sm:p-3 sm:pb-0">
+          <div className="mt-6 w-full max-w-4xl rounded-t-[28px] border border-b-0 border-white/20 bg-white/10 p-2 pb-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] sm:p-3 sm:pb-0">
             <div className="rounded-t-[22px] border border-b-0 border-white/15 bg-white/5 p-2 pb-0 sm:p-4 sm:pb-0">
               <img
                 src={project.image}
@@ -98,11 +109,11 @@ export default function ProjectCard({ project, index, total }: { project: Projec
       </div>
 
       {/* Black overlay that fades in while the next card covers this one */}
-      <div aria-hidden className="project-shade pointer-events-none absolute inset-0 z-[103] bg-black opacity-0" />
+      <motion.div aria-hidden style={{ opacity: shade }} className="project-shade pointer-events-none absolute inset-0 z-[103] bg-black" />
 
       {/* Bottom: three columns, the hovered one is highlighted */}
       <div
-        className="relative grid shrink-0 grid-cols-1 gap-6 px-8 py-8 sm:grid-cols-3 sm:gap-10 sm:px-14 sm:py-10"
+        className="relative grid shrink-0 grid-cols-1 gap-6 px-8 py-6 sm:grid-cols-3 sm:gap-10 sm:px-14"
         style={{ background: 'radial-gradient(circle at 75% 50%, rgba(40, 40, 40, 1), #191919 25%)' }}
       >
         {columns.map((col, i) => (
@@ -112,10 +123,10 @@ export default function ProjectCard({ project, index, total }: { project: Projec
             className={`transition-colors duration-300 ${i === active ? 'text-white' : 'text-white/35'} ${i > 0 ? 'hidden sm:block' : ''}`}
           >
             <h4 className="text-xl font-medium sm:text-2xl">{col.title}</h4>
-            <p className="mt-3 font-mono text-sm leading-relaxed sm:text-base">{col.text}</p>
+            <p className="mt-2 font-mono text-sm leading-relaxed sm:text-base">{col.text}</p>
           </div>
         ))}
       </div>
-    </article>
+    </motion.article>
   )
 }

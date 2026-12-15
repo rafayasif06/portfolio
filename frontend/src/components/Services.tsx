@@ -21,7 +21,7 @@ export default function Services() {
             start: 'top top',
             end: () => `+=${distance() * 2.5}`, // 2.5x the scroll per pixel moved = slower slide
             pin: true,
-            scrub: 2, // cards ease into place 2s behind the scrollbar
+            scrub: 3, // cards ease into place 2s behind the scrollbar
             anticipatePin: 1, // avoids a small jump when the pin starts
             invalidateOnRefresh: true, // recalculate on window resize
           },
