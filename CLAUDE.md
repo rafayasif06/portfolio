@@ -9,8 +9,8 @@ frontend (React + Vite)  ->  ai-service (FastAPI)  ->  fine-tuned model (GGUF)
        :5173                      :8000
 ```
 
-- **frontend/**: React 19 + TypeScript + Vite + Tailwind CSS v4. Animations use React Bits
-  components (https://reactbits.dev), which depend on `motion` and `gsap`. Design inspiration:
+- **frontend/**: React 19 + TypeScript + Vite + Tailwind CSS v4. Animations use GSAP +
+  ScrollTrigger (`src/lib/gsap.ts`) with Lenis smooth scrolling (`src/lib/smoothScroll.ts`). Design inspiration:
   https://motionsites.ai. In dev, Vite proxies `/api/*` to ai-service.
 - **ai-service/**: FastAPI (Python 3.11, managed with `uv`). Only backend. Serves the chatbot and contact form under `/api`, with rate limiting. Loads a quantized
   GGUF model so it runs on CPU-only hosting.
@@ -66,7 +66,9 @@ uv run ruff check . && uv run ruff format .
 - Use `uv add` / `uv add --dev` for Python deps, never pip directly.
 - Secrets go in `.env` files (git-ignored); commit `.env.example` with placeholder values.
 - Never commit model weights (`*.gguf`, `*.safetensors`).
-- Prefer React Bits components for animated UI before writing custom animation code.
+- Animate only transform/opacity on scroll (filters and blurs caused stutter). Scroll-driven
+  pins stay on with reduced motion; autonomous animations respect `prefers-reduced-motion`.
+- Site text lives in `frontend/src/data/profile.ts`; keep it in sync with `content/profile.md`.
 
 ## Environment requirements
 
@@ -77,8 +79,10 @@ uv run ruff check . && uv run ruff format .
 
 ## Status
 
-NestJS was dropped (not needed). Building the site section by section: header + hero first.
+All sections built: Header, Hero, Services, Experience, Projects, Workflow, Skills, Contact, Footer.
+Next: chatbot (ai-service + training).
 
-- frontend: builds and lints clean (still the Vite starter page).
+- frontend: builds and lints clean.
+- Still to confirm: project descriptions/stack/role, job end dates.
 - ai-service: `GET /health` returns `{"status":"ok"}`, test passes, ruff clean. Tests use `httpx2`
   (Starlette deprecated `httpx` for its TestClient).
