@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import type { TransitionEvent } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { services } from '../data/profile'
+import Tag from './Tag'
 
 type Service = (typeof services)[number]
 
@@ -25,7 +26,7 @@ function Details({ service, active }: { service: Service; active: boolean }) {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-tr from-primary/35 via-primary/5 to-transparent" />
       </div>
       <p className="mt-5 text-white/90 lg:text-lg">{service.description}</p>
-      <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm text-muted sm:grid-cols-2">
+      <ul className="mt-4 grid gap-x-6 gap-y-2 text-[15px] leading-snug text-white/75 sm:grid-cols-2">
         {service.points.map((point) => (
           <li key={point} className="flex gap-2.5">
             <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-primary" />
@@ -35,9 +36,7 @@ function Details({ service, active }: { service: Service; active: boolean }) {
       </ul>
       <ul className="mt-5 flex flex-wrap gap-2">
         {service.tools.map((tool) => (
-          <li key={tool} className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted">
-            {tool}
-          </li>
+          <Tag key={tool}>{tool}</Tag>
         ))}
       </ul>
     </>

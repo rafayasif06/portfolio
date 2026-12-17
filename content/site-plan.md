@@ -11,8 +11,8 @@ Single page, dark only (for now). Content comes from `profile.md`.
 | 3 | Experience | `#experience` | Timeline: role, company, dates, short bullets, tech tags |
 | 4 | Projects | `#projects` | 4 cards: name, one-liner, stack tags, live link |
 | 5 | Workflow | `#workflow` | 5 numbered steps (01–05) |
-| 6 | Skills | `#skills` | Grouped tags (Languages, Frontend, Animation, Backend, …) |
-| 7 | Contact | `#contact` | Email, GitHub, LinkedIn, location |
+| 6 | Skills | `#skills` | 6 boxes of tags (one shared tag style, `Tag.tsx`) |
+| 7 | Contact | `#contact` | Email, LinkedIn and GitHub buttons |
 
 - **Navbar:** sticky, logo left, section links right, matching the order above.
 
@@ -51,7 +51,7 @@ Single page, dark only (for now). Content comes from `profile.md`.
 - Services: big list of names on the left, photo + details on the right. Hovering a name crossfades to its photo (no pin)
 - Services on phones/tablets: the same list, each row opens its photo and details on tap
 - Service photos (Unsplash licence, free to use, made black and white), `unsplash.com/photos/<id>`:
-  frontend `3JTi3cg1s0Y`, full-stack `M5tzZtFCOfs`, web scraping `bYiw48KLbmw`, AI automation `rDxP1tF3CmA`
+  frontend `3JTi3cg1s0Y`, full-stack `rMyel7micAg`, web scraping `g5_rxRjvKmg`, AI automation `ieic5Tq8YMk`
 - Experience: heading column pins; red timeline line fills on scroll; cards slide in, dots light up
 - Whole page: Lenis smooth scrolling; nav links glide to sections
 - Header: transparent over the hero, turns into a compact floating bar after scrolling

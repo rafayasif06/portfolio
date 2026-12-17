@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { experience } from '../data/profile'
+import Tag from './Tag'
 
 export default function Experience() {
   const root = useRef<HTMLElement>(null)
@@ -56,7 +57,7 @@ export default function Experience() {
   )
 
   return (
-    <section id="experience" ref={root} className="relative py-20 sm:py-36">
+    <section id="experience" ref={root} className="relative py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 sm:gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div className="exp-intro self-start">
           <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Experience</p>
@@ -85,7 +86,7 @@ export default function Experience() {
                 </div>
                 <ul className="mt-6 space-y-2.5">
                   {job.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-muted">
+                    <li key={point} className="flex gap-3 text-white/75">
                       <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-primary" />
                       {point}
                     </li>
@@ -93,9 +94,7 @@ export default function Experience() {
                 </ul>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {job.tags.map((tag) => (
-                    <li key={tag} className="rounded-full bg-white/5 px-3 py-1 text-xs text-white/70">
-                      {tag}
-                    </li>
+                    <Tag key={tag}>{tag}</Tag>
                   ))}
                 </ul>
               </article>

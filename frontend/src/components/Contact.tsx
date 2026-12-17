@@ -28,8 +28,8 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-16 sm:px-4 sm:pt-36">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface/60 px-5 py-14 sm:px-14 sm:py-28">
+    <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-16 sm:px-4 sm:pt-20">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface/60 px-5 py-14 sm:px-14 sm:py-24">
         <div
           aria-hidden
           className="ct-glow pointer-events-none absolute -bottom-1/2 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/30 blur-[140px]"
@@ -44,7 +44,7 @@ export default function Contact() {
               </span>
             ))}
           </h2>
-          <p className="ct-fade mt-6 max-w-md text-lg text-muted">
+          <p className="ct-fade mt-6 max-w-xl text-lg text-white/75">
             Have a project in mind or a role to talk about? Let's connect.
           </p>
 
@@ -57,40 +57,18 @@ export default function Contact() {
                 {contact.email}
               </a>
             )}
-            <a
-              href={contact.links[1].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-white/25 px-7 py-4 text-base font-semibold transition hover:bg-white/10"
-            >
-              Message me on LinkedIn ↗
-            </a>
-          </div>
-
-          <ul className="mt-12 grid gap-3 sm:mt-16 sm:grid-cols-3">
             {contact.links.map((link) => (
-              <li key={link.label} className="ct-fade">
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 transition-colors hover:border-primary/60 hover:bg-white/[0.06]"
-                >
-                  <span>
-                    <span className="block text-xs uppercase tracking-wider text-dim">{link.label}</span>
-                    <span className="mt-1 block truncate font-medium">{link.handle}</span>
-                  </span>
-                  <span className="text-xl text-muted transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary-soft">
-                    ↗
-                  </span>
-                </a>
-              </li>
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-white/25 px-7 py-4 text-base font-semibold transition hover:bg-white/10"
+              >
+                {link.label} ↗
+              </a>
             ))}
-            <li className="ct-fade flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
-              <span className="text-xs uppercase tracking-wider text-dim">Based in</span>
-              <span className="mt-1 font-medium">{contact.location}</span>
-            </li>
-          </ul>
+          </div>
         </div>
       </div>
     </section>

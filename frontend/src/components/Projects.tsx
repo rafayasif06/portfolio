@@ -28,14 +28,14 @@ function StackedCard({ index }: { index: number }) {
         <ProjectCard project={projects[index]} covered={covered} />
       </div>
       {/* A separate element, not a margin: a margin makes sticky cards let go too early */}
-      {!isLast && <div ref={gap} aria-hidden className="h-[60vh]" />}
+      {!isLast && <div ref={gap} aria-hidden className="h-[20vh]" />}
     </Fragment>
   )
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-20 sm:py-36">
+    <section id="projects" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Projects</p>
         <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">Selected work</h2>

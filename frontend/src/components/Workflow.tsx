@@ -57,9 +57,6 @@ export default function Workflow() {
 
   return (
     <section id="workflow" ref={root} className="relative overflow-hidden py-20 sm:py-28 lg:flex lg:h-screen lg:items-center lg:py-0">
-      {/* Faint red glow in the corner */}
-      <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 size-[520px] rounded-full bg-primary/15 blur-[120px]" />
-
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
         <div>
           <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Workflow</p>
@@ -82,17 +79,17 @@ export default function Workflow() {
 
         <div>
           {/* Steps: stacked in one spot on desktop (the timeline crossfades them), a plain list on mobile */}
-          <ol className="relative grid gap-4 sm:gap-8 lg:block lg:h-64">
+          <ol className="relative grid gap-4 sm:gap-8 lg:block lg:h-80">
             {workflow.map((step, i) => (
               <li
                 key={step.title}
                 className="wf-step rounded-3xl border border-white/10 bg-card/60 p-6 sm:p-8 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
               >
-                <span className="font-mono text-sm text-primary-soft">
+                <span className="font-mono text-sm text-primary-soft lg:hidden">
                   Step {pad(i + 1)} / {pad(workflow.length)}
                 </span>
-                <h3 className="mt-3 text-3xl font-bold sm:text-5xl">{step.title}</h3>
-                <p className="mt-4 max-w-md text-lg text-muted">{step.text}</p>
+                <h3 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl lg:mt-0 lg:text-6xl">{step.title}</h3>
+                <p className="mt-4 max-w-md text-lg text-white/75 lg:mt-6 lg:text-2xl lg:leading-snug">{step.text}</p>
               </li>
             ))}
           </ol>

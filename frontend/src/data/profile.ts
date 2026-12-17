@@ -48,7 +48,7 @@ export const services: {
   {
     title: 'Full-Stack Development',
     image: fullStackImg,
-    alt: 'Network cables plugged into a server',
+    alt: 'Desk with a monitor showing code',
     description: 'Complete web apps: frontend, REST API and database, connected end to end.',
     points: [
       'Interfaces built with React and Next.js',
@@ -61,7 +61,7 @@ export const services: {
   {
     title: 'Web Scraping',
     image: webScrapingImg,
-    alt: 'HTML code of a web page in browser developer tools',
+    alt: 'Python scraping script that uses BeautifulSoup',
     description: 'Turning website data into clean, structured datasets you can use.',
     points: [
       'Extract data from websites into clean tables',
@@ -74,7 +74,7 @@ export const services: {
   {
     title: 'AI Automation',
     image: aiAutomationImg,
-    alt: 'White robotic arm and hand',
+    alt: 'Python code on a screen',
     description: 'Saving hours on repetitive work with Python scripts and AI-powered workflows.',
     points: [
       'Automate repetitive tasks with Python scripts',
@@ -152,22 +152,18 @@ export const workflow = [
 
 // From content/profile.md section 6.
 export const skills = [
-  { group: 'Frontend', items: ['HTML', 'CSS', 'React.js', 'Next.js', 'Tailwind CSS', 'React Router'] },
-  { group: 'Animation', items: ['GSAP', 'ScrollTrigger', 'Framer Motion', 'Anime.js', 'Lottie', 'SVG/CSS animation'] },
-  { group: 'Languages', items: ['JavaScript', 'Python', 'C++', 'Java'] },
-  { group: 'Backend', items: ['Node.js', 'Express.js', 'FastAPI', 'Django', 'REST APIs'] },
+  { group: 'Frontend', items: ['React.js', 'Next.js', 'Tailwind CSS', 'React Router', 'HTML', 'CSS'] },
+  { group: 'Animation', items: ['GSAP', 'ScrollTrigger', 'Framer Motion', 'Anime.js', 'Lottie'] },
+  { group: 'Backend', items: ['Node.js', 'Express.js', 'FastAPI', 'Django', 'REST APIs', 'JWT', 'OAuth'] },
   { group: 'Databases', items: ['MongoDB', 'Mongoose', 'PostgreSQL', 'SQLAlchemy'] },
-  { group: 'Auth', items: ['JWT', 'OAuth', 'bcrypt', 'Cookie sessions'] },
-  { group: 'Data', items: ['NumPy', 'Pandas'] },
-  { group: 'Scraping & Automation', items: ['Playwright', 'BeautifulSoup'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'npm', 'Vercel', 'pgAdmin', 'Uvicorn'] },
+  { group: 'Scraping & Data', items: ['Playwright', 'BeautifulSoup', 'Pandas', 'NumPy'] },
+  { group: 'Languages & Tools', items: ['JavaScript', 'Python', 'Java', 'C++', 'Git', 'GitHub', 'Vercel'] },
 ]
 
 export const contact = {
   email: 'rafayasif1129@gmail.com',
-  location: 'Bahawalpur, Pakistan',
   links: [
-    { label: 'GitHub', handle: '@rafayasif06', href: 'https://github.com/rafayasif06' },
-    { label: 'LinkedIn', handle: 'muhammad-rafay-bin-asif', href: 'https://www.linkedin.com/in/muhammad-rafay-bin-asif/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-rafay-bin-asif/' },
+    { label: 'GitHub', href: 'https://github.com/rafayasif06' },
   ],
 }

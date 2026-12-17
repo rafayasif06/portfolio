@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useTransform, type MotionValue } from 'motion/react'
 import { gsap } from '../lib/gsap'
 import { noise } from '../lib/noise'
+import Tag from './Tag'
 import type { projects } from '../data/profile'
 
 type Project = (typeof projects)[number]
@@ -78,7 +79,7 @@ export default function ProjectCard({ project, covered }: Props) {
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.085]" style={{ backgroundImage: noise }} />
 
         <div className="relative z-10 flex h-full flex-col items-center px-6 pt-10 text-center sm:px-16">
-          <h3 className="text-5xl tracking-tight sm:text-7xl">{project.name}</h3>
+          <h3 className="text-[2.6rem] font-extrabold leading-none tracking-tight sm:text-6xl">{project.name}</h3>
           <p className="mb-6 mt-3 max-w-2xl font-mono text-sm leading-relaxed text-white/90 sm:text-base lg:mb-0">
             {domain(project.url)}
           </p>
@@ -138,12 +139,7 @@ export default function ProjectCard({ project, covered }: Props) {
           </h4>
           <ul className="mt-3 flex flex-wrap gap-2">
             {project.stack.map((tool) => (
-              <li
-                key={tool}
-                className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-white/90 transition-colors duration-300 hover:border-primary/70 hover:bg-primary/15 sm:px-4 sm:py-2"
-              >
-                {tool}
-              </li>
+              <Tag key={tool}>{tool}</Tag>
             ))}
           </ul>
         </div>

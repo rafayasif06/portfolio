@@ -72,15 +72,13 @@ Stacks were read from the live sites' code (Dec 2026).
 
 ## 6. Skills
 
-- **Languages:** JavaScript, Python, C++, Java
-- **Frontend:** HTML, CSS, React.js, Next.js, Tailwind CSS, React Router
-- **Animation:** GSAP, ScrollTrigger, Framer Motion, Anime.js, Lottie, SVG/CSS animation
-- **Backend:** Node.js, Express.js, FastAPI, Django, REST APIs
+- **Frontend:** React.js, Next.js, Tailwind CSS, React Router, HTML, CSS
+- **Animation:** GSAP, ScrollTrigger, Framer Motion, Anime.js, Lottie
+- **Backend:** Node.js, Express.js, FastAPI, Django, REST APIs, JWT, OAuth
 - **Databases:** MongoDB, Mongoose, PostgreSQL, SQLAlchemy
-- **Auth:** JWT, OAuth, bcrypt, cookie sessions
-- **Data:** NumPy, Pandas
-- **Scraping & Automation:** Playwright, BeautifulSoup
-- **Tools:** Git, GitHub, VS Code, npm, Vercel, pgAdmin, Uvicorn
+- **Scraping & Data:** Playwright, BeautifulSoup, Pandas, NumPy
+- **Languages & Tools:** JavaScript, Python, Java, C++, Git, GitHub, Vercel
+- **Known but not shown on the site:** SVG/CSS animation, bcrypt, cookie sessions, VS Code, npm, pgAdmin, Uvicorn
 
 ## 7. Contact
 
