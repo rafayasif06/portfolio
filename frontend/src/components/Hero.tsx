@@ -50,7 +50,7 @@ export default function Hero() {
             <div>
               <p className="hero-fade inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-sm font-semibold">
                 <span className="size-1.5 rounded-full bg-primary" />
-                Hello, World
+                Hello, World!
               </p>
 
               <h1 className="mt-4 text-[clamp(2.1rem,9vw,5.25rem)] font-extrabold leading-[0.95] tracking-tight lg:whitespace-nowrap lg:text-[min(5.4vw,4.4rem)]">

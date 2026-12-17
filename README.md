@@ -1,7 +1,7 @@
 # Portfolio — Muhammad Rafay Bin Asif
 
-Personal portfolio site for a Frontend & Full-Stack Developer, with scroll-driven animations and
-(in progress) an AI "Ask me" chatbot powered by a fine-tuned small language model.
+Personal portfolio site for a Full-Stack Developer, with scroll-driven animations.
+Frontend only: a static site with no backend.
 
 ## Tech stack
 
@@ -9,8 +9,6 @@ Personal portfolio site for a Frontend & Full-Stack Developer, with scroll-drive
 |---|---|
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS v4 |
 | Animation | GSAP + ScrollTrigger, Lenis smooth scrolling |
-| Backend | FastAPI (Python 3.11, managed with `uv`) |
-| AI training | Unsloth fine-tuning on Google Colab, exported to GGUF |
 
 ## Sections
 
@@ -18,34 +16,24 @@ Hero → Services → Experience → Projects → Workflow → Skills → Contac
 
 - Pinned horizontal scroll (Services), pinned timeline (Experience)
 - Stacking 3D cards (Projects), step-by-step pinned workflow
-- Scroll-reactive skills marquee
 - Dark theme inspired by nestjs.com
 
 ## Project structure
 
 ```
 frontend/     React site (content in src/data/profile.ts)
-ai-service/   FastAPI backend for the chatbot and contact form
-training/     Unsloth fine-tuning notes and dataset
 content/      Profile content, site plan and project screenshots
 ```
 
 ## Run locally
 
-Requirements: Node.js 20.19+ and Python 3.11 with [uv](https://docs.astral.sh/uv/).
+Requirements: Node.js 20.19+
 
 ```bash
-# Frontend — http://localhost:5173
+# http://localhost:5173
 cd frontend
 npm install
 npm run dev
-```
-
-```bash
-# Backend — http://127.0.0.1:8000/health
-cd ai-service
-uv sync
-uv run ai-service
 ```
 
 ## Contact

@@ -15,7 +15,6 @@ Single page, dark only (for now). Content comes from `profile.md`.
 | 7 | Contact | `#contact` | Email, GitHub, LinkedIn, location |
 
 - **Navbar:** sticky, logo left, section links right, matching the order above.
-- **AI chatbot:** floating "Ask me" button (bottom right). Not a section.
 
 ## Theme (from nestjs.com)
 
@@ -28,19 +27,21 @@ Single page, dark only (for now). Content comes from `profile.md`.
 | `border` | `#1E1D1D` | Card and divider lines |
 | `text` | `#FFFFFF` | Headings, main text |
 | `muted` | `#9B9A9A` | Body text, descriptions |
-| `dim` | `#5A5A5A` | Dates, labels |
+| `dim` | `#858181` | Dates, labels |
 | `primary` | `#EA2845` | NestJS red: buttons, links, highlights |
 | `primary-soft` | `#FF7B72` | Hover, small accents |
 
 - **Font:** Manrope (same as nestjs.com).
-- **Hero glow:** red-to-black radial gradient behind the hero, like the nestjs.com hero card.
+- **Hero background:** near-black card with slowly flowing red light (WebGL) and fine grain, like nestjs.com; a glow follows the mouse.
+  A faint version runs behind the whole page, and cards are slightly see-through so it shows in them.
 - **Buttons:** primary = white pill with black text (nestjs style); secondary = outlined.
 
 ## Design direction (own look; reference sites are inspiration only)
 
 - No terminal cards, `//` headings or `$ ls` blocks (too close to the reference portfolio)
 - Floating pill navbar, white "Contact" pill
-- Hero: big rounded red-to-black card, oversized 3-line headline, info row (location, education, languages)
+- Hero: big rounded dark card, large name on 2 lines, smaller role under it, dark black-and-white portrait
+  (`content/rafay.jpeg`) in a glass frame on the right (above the text on phones), info row (location, education, languages)
 - Section labels: small red uppercase text above a bold heading
 
 ## Animation (GSAP + ScrollTrigger)

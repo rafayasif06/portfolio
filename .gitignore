@@ -1,41 +1,21 @@
-# ---------- Dependencies (reinstall with `npm install` / `uv sync`) ----------
+# ---------- Dependencies (reinstall with `npm install`) ----------
 # Node packages
 node_modules/
 frontend/node_modules/
 .npm/
 .pnpm-store/
 
-# Python packages and virtual environments
-.venv/
-ai-service/.venv/
-venv/
-env/
-.uv-cache/
-*.egg-info/
-
-# Third-party reference repos
-training/unsloth/
-
 # ---------- Build output and caches ----------
 dist/
 build/
 frontend/node_modules/.vite/
 *.tsbuildinfo
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
 
 # ---------- Logs ----------
 *.log
 npm-debug.log*
 
-# ---------- Models and secrets ----------
-*.gguf
-*.safetensors
-models/
+# ---------- Secrets ----------
 .env
 .env.*
 !.env.example

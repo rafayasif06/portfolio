@@ -1,6 +1,6 @@
 # Portfolio Content — Muhammad Rafay Bin Asif
 
-Single source for all site text and chatbot training data.
+Single source for all site text.
 Sections follow the site order. `_to confirm_` = ask Rafay, never guess.
 
 ---
@@ -8,7 +8,7 @@ Sections follow the site order. `_to confirm_` = ask Rafay, never guess.
 ## 1. Hero
 
 - **Name:** Muhammad Rafay Bin Asif
-- **Role:** Frontend & Full-Stack Developer
+- **Role:** Full-Stack Developer
 - **Tagline:** Building interactive web apps with smooth animations and solid backends.
 - **Location:** Bahawalpur, Pakistan
 - **Education:** BS Computer Science, The Islamia University of Bahawalpur
@@ -26,6 +26,14 @@ Sections follow the site order. `_to confirm_` = ask Rafay, never guess.
 
 ## 3. Experience
 
+### AI Automation & Web Scraping — Freelance
+- **Dates:** Jan 2025 – Present
+- Web scrapers that turn website data into clean, structured datasets
+- Data cleaning and export to CSV, Excel or JSON
+- Python scripts that automate repetitive tasks
+- Connecting apps and services through REST APIs
+- **Tags:** Python, Playwright, BeautifulSoup, Pandas, FastAPI, REST APIs
+
 ### Software Engineer — SoftBuses
 - **Dates:** Nov 2024 – _end date to confirm_
 - Built React.js and Next.js interfaces
@@ -36,7 +44,7 @@ Sections follow the site order. `_to confirm_` = ask Rafay, never guess.
 
 ### Full Stack Developer (freelance) — Upwork | Fiverr
 - **Dates:** Sep 2024 – _end date to confirm_
-- Freelance projects in full-stack development, web scraping and automation
+- Freelance full-stack web development projects
 - _Specific projects / bullets to confirm_
 
 ## 4. Projects
