@@ -38,7 +38,7 @@ export default function Hero() {
   )
 
   return (
-    <section id="top" ref={root} className="flex min-h-screen p-3 sm:p-4">
+    <section id="top" ref={root} className="flex min-h-svh p-3 sm:p-4">
       {/* Dark rounded card: slowly flowing red light with fine grain (CSS gradient = fallback) */}
       <div className="hero-card relative flex flex-1 overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(90%_80%_at_100%_0%,#5c0c19_0%,#22060b_45%,#050303_80%)]">
         <GradientFlow className="absolute inset-0 size-full" />

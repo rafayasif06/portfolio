@@ -49,11 +49,13 @@ Single page, dark only (for now). Content comes from `profile.md`.
 
 - Hero: headline lines slide up from masks on load; card shrinks and content fades on scroll (scrub)
 - Services: big list of names on the left, photo + details on the right. Hovering a name crossfades to its photo (no pin)
-- Services on phones/tablets: the same list, each row opens its photo and details on tap
+- Services on phones/tablets: the same list, a tap opens a row's photo and details; only one row is open at a time
 - Service photos (Unsplash licence, free to use, made black and white), `unsplash.com/photos/<id>`:
   frontend `3JTi3cg1s0Y`, full-stack `rMyel7micAg`, web scraping `g5_rxRjvKmg`, AI automation `ieic5Tq8YMk`
 - Experience: heading column pins; red timeline line fills on scroll; cards slide in, dots light up
 - Whole page: Lenis smooth scrolling; nav links glide to sections
 - Header: transparent over the hero, turns into a compact floating bar after scrolling
+- Phones: Experience has no timeline or tags, Workflow is a compact numbered list; nothing slides in sideways
+  (it made the page wider than the screen)
 - Mobile: no GSAP pinning, cards fade up on enter; project cards are shorter and stack under the header
 - Decorative animation respects `prefers-reduced-motion`; scroll-driven pins stay on

@@ -49,8 +49,8 @@ function Details({ service, active }: { service: Service; active: boolean }) {
  */
 export default function Services() {
   const root = useRef<HTMLElement>(null)
-  const [open, setOpen] = useState<number[]>([0])
-  const current = open.at(-1) ?? 0 // the one shown on the right on desktop
+  const [open, setOpen] = useState<number | null>(0) // null = all closed (phone only)
+  const current = open ?? 0 // the one shown on the right on desktop
 
   useGSAP(
     () => {
@@ -68,13 +68,25 @@ export default function Services() {
   )
 
   const showOnDesktop = (i: number) => {
-    if (isDesktop()) setOpen([i])
+    if (isDesktop()) setOpen(i)
   }
 
-  const handleClick = (i: number) => {
-    if (isDesktop()) return setOpen([i])
-    // Rows open and close on their own, so the page never jumps under the finger
-    setOpen((list) => (list.includes(i) ? list.filter((n) => n !== i) : [...list, i]))
+  // Phone / tablet: one row open at a time. When a row above closes, everything below it moves up,
+  // so for the length of the animation we scroll by the same amount and the tapped row stays put.
+  const handleClick = (i: number, button: HTMLElement) => {
+    if (isDesktop()) return setOpen(i)
+    const top = button.getBoundingClientRect().top
+    const end = performance.now() + 600
+    let touched = false
+    window.addEventListener('touchstart', () => (touched = true), { once: true, passive: true })
+    const hold = () => {
+      if (touched) return // the visitor is scrolling: let go
+      const moved = button.getBoundingClientRect().top - top
+      if (Math.abs(moved) > 0.5) window.scrollBy({ top: moved, behavior: 'instant' })
+      if (performance.now() < end) requestAnimationFrame(hold)
+    }
+    requestAnimationFrame(hold)
+    setOpen(open === i ? null : i)
   }
 
   // Opening a row changes the page height, so the sections below need new scroll positions
@@ -83,15 +95,15 @@ export default function Services() {
   }
 
   return (
-    <section id="services" ref={root} className="py-20 sm:py-24 lg:py-32">
+    <section id="services" ref={root} className="py-14 sm:py-24 lg:py-32">
       <div className="mx-auto w-full max-w-6xl px-6">
-        <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Services</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Services</p>
         <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">What I can build for you</h2>
 
         <div className="mt-8 border-t border-white/25 lg:mt-12 lg:grid lg:grid-cols-2 lg:gap-12 lg:pt-12">
           <ul className="lg:-mt-8">
             {services.map((service, i) => {
-              const active = open.includes(i)
+              const active = open === i
               return (
                 <li key={service.title} onTransitionEnd={handleTransitionEnd} className="service-reveal relative border-b border-white/15 lg:last:border-b-0">
                   <h3>
@@ -100,7 +112,7 @@ export default function Services() {
                       aria-expanded={active}
                       onPointerEnter={() => showOnDesktop(i)}
                       onFocus={() => showOnDesktop(i)}
-                      onClick={() => handleClick(i)}
+                      onClick={(e) => handleClick(i, e.currentTarget)}
                       className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg py-6 text-left text-2xl font-semibold tracking-tight outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-primary sm:text-3xl lg:py-10 xl:text-4xl ${
                         active ? 'text-white' : 'text-white/45 hover:text-white/80'
                       }`}

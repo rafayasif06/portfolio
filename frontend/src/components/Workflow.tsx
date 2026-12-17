@@ -56,11 +56,11 @@ export default function Workflow() {
   )
 
   return (
-    <section id="workflow" ref={root} className="relative overflow-hidden py-20 sm:py-28 lg:flex lg:h-screen lg:items-center lg:py-0">
-      <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+    <section id="workflow" ref={root} className="relative overflow-hidden py-14 sm:py-28 lg:flex lg:h-screen lg:items-center lg:py-0">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-6 px-6 sm:gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
         <div>
-          <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Workflow</p>
-          <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">How I work</h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Workflow</p>
+          <h2 className="mt-2 text-4xl font-extrabold tracking-tight sm:mt-3 sm:text-6xl lg:text-7xl">How I work</h2>
 
           {/* Giant step number: a column of numbers inside a mask, rolled up by the scroll timeline */}
           <div aria-hidden className="mt-6 hidden h-[15rem] overflow-hidden lg:block">
@@ -78,18 +78,25 @@ export default function Workflow() {
         </div>
 
         <div>
-          {/* Steps: stacked in one spot on desktop (the timeline crossfades them), a plain list on mobile */}
-          <ol className="relative grid gap-4 sm:gap-8 lg:block lg:h-80">
+          {/* Steps: stacked in one spot on desktop (the timeline crossfades them), a compact list on mobile */}
+          <ol className="relative lg:block lg:h-80">
             {workflow.map((step, i) => (
               <li
                 key={step.title}
-                className="wf-step rounded-3xl border border-white/10 bg-card/60 p-6 sm:p-8 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
+                className="wf-step group relative flex gap-4 pb-6 last:pb-0 lg:rounded-3xl lg:border lg:border-white/10 lg:bg-card/60 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
               >
-                <span className="font-mono text-sm text-primary-soft lg:hidden">
-                  Step {pad(i + 1)} / {pad(workflow.length)}
+                {/* Phone / tablet: a short numbered list, joined by a thin line */}
+                <span aria-hidden className="absolute bottom-0 left-[19px] top-10 w-px bg-primary/30 group-last:hidden lg:hidden" />
+                <span
+                  aria-hidden
+                  className="grid size-10 shrink-0 place-items-center rounded-full border border-primary/50 bg-primary/15 text-sm font-bold text-primary-soft lg:hidden"
+                >
+                  {pad(i + 1)}
                 </span>
-                <h3 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl lg:mt-0 lg:text-6xl">{step.title}</h3>
-                <p className="mt-4 max-w-md text-lg text-white/75 lg:mt-6 lg:text-2xl lg:leading-snug">{step.text}</p>
+                <div>
+                  <h3 className="text-lg font-bold tracking-tight sm:text-2xl lg:text-6xl">{step.title}</h3>
+                  <p className="max-w-md text-sm leading-snug text-white/75 sm:text-base lg:mt-6 lg:text-2xl lg:leading-snug">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>

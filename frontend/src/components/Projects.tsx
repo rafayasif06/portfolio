@@ -35,13 +35,13 @@ function StackedCard({ index }: { index: number }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-20 sm:py-28">
+    <section id="projects" className="relative py-14 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Projects</p>
-        <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">Selected work</h2>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Projects</p>
+        <h2 className="mt-2 text-4xl font-extrabold tracking-tight sm:mt-3 sm:text-6xl lg:text-7xl">Selected work</h2>
       </div>
 
-      <div className="mx-auto mt-10 max-w-6xl px-3 sm:mt-14 sm:px-6">
+      <div className="mx-auto mt-6 max-w-6xl px-3 sm:mt-14 sm:px-6">
         {projects.map((project, i) => (
           <StackedCard key={project.name} index={i} />
         ))}

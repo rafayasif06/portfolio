@@ -19,7 +19,9 @@ export function startSmoothScroll() {
     const target = document.querySelector(link.hash || '#top')
     if (!target) return
     e.preventDefault()
-    lenis.scrollTo(link.hash === '#top' ? 0 : (target as HTMLElement), { duration: 1.6 })
+    // Phones have less space above each section, so stop a little earlier to clear the floating header
+    const offset = window.innerWidth < 640 ? -32 : 0
+    lenis.scrollTo(link.hash === '#top' ? 0 : (target as HTMLElement), { duration: 1.6, offset })
     history.replaceState(null, '', link.hash)
   }
   document.addEventListener('click', onClick)

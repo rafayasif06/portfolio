@@ -28,7 +28,7 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-16 sm:px-4 sm:pt-20">
+    <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-8 sm:px-4 sm:pt-20">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface/60 px-5 py-14 sm:px-14 sm:py-24">
         <div
           aria-hidden
@@ -36,7 +36,7 @@ export default function Contact() {
         />
 
         <div className="relative">
-          <p className="ct-fade text-base font-semibold uppercase tracking-[0.2em] text-primary">// Contact</p>
+          <p className="ct-fade text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Contact</p>
           <h2 className="mt-4 text-[clamp(2.75rem,7vw,6rem)] font-extrabold leading-[0.95] tracking-tight">
             {headline.map((line) => (
               <span key={line} className="-mb-[0.2em] block overflow-hidden pb-[0.2em]">
