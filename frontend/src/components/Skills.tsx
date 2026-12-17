@@ -25,19 +25,19 @@ export default function Skills() {
   )
 
   return (
-    <section id="skills" ref={root} className="relative overflow-hidden py-28 sm:py-36">
+    <section id="skills" ref={root} className="relative overflow-hidden py-20 sm:py-36">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Skills</p>
         <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">Tools I work with</h2>
       </div>
 
       {/* Grouped skills grid: even 3-column cards on a dotted background */}
-      <div className="relative mx-auto mt-16 max-w-6xl px-6">
+      <div className="relative mx-auto mt-10 max-w-6xl px-6 sm:mt-16">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_40%,transparent_80%)]"
         />
-        <div className="sk-grid relative grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="sk-grid relative grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((g, i) => (
             <article
               key={g.group}

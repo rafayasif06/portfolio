@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navLinks } from '../data/profile'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
 
   // After the first 40px of scrolling, the header turns into a compact floating bar
   useEffect(() => {
@@ -13,11 +14,30 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Keyboard: Escape closes the menu and returns to its button
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4">
+    // Every tap in here closes the menu: the links, the bar and the full-screen layer behind it
+    <header onClick={() => setOpen(false)} className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4">
+      {/* Dark layer over the whole page while the menu is open. It also stops taps from reaching the page. */}
+      <div
+        aria-hidden
+        className={`fixed inset-0 touch-none bg-black/70 transition-[opacity,visibility] duration-300 md:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+      />
+
       <nav
         aria-label="Main"
-        className={`mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
+        className={`relative mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
           scrolled
             ? 'mt-3 h-14 max-w-4xl rounded-full border border-white/10 bg-[#0b0b0b]/80 px-5 shadow-lg shadow-black/40 backdrop-blur-xl'
             : 'mt-3 h-20 max-w-6xl border border-transparent px-6 sm:mt-4 sm:px-10'
@@ -49,27 +69,54 @@ export default function Header() {
         </ul>
 
         <button
+          ref={toggle}
           type="button"
-          className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-semibold md:hidden"
+          className="-mr-2 grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 transition-colors active:bg-white/15 md:hidden"
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          onClick={() => setOpen(!open)}
+          onClick={(e) => {
+            e.stopPropagation() // otherwise the header's own click would close it again
+            setOpen(!open)
+          }}
         >
-          {open ? 'Close' : 'Menu'}
+          {/* Two lines that turn into an X */}
+          <span aria-hidden className="relative block h-2.5 w-5">
+            <span className={`absolute inset-x-0 top-0 h-0.5 rounded-full bg-white transition-transform duration-300 ${open ? 'translate-y-1 rotate-45' : ''}`} />
+            <span className={`absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-white transition-transform duration-300 ${open ? '-translate-y-1 -rotate-45' : ''}`} />
+          </span>
         </button>
       </nav>
 
-      {open && (
-        <ul id="mobile-menu" className="mx-auto mt-2 max-w-4xl rounded-2xl border border-white/10 bg-[#0b0b0b]/95 p-3 backdrop-blur-xl md:hidden">
-          {[...navLinks, { label: 'Contact', href: '#contact' }].map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2.5 text-white/80 hover:bg-white/10">
+      <div
+        id="mobile-menu"
+        className={`relative mx-auto mt-2 max-h-[calc(100svh-6.5rem)] max-w-4xl origin-top overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-surface bg-[radial-gradient(circle_at_100%_0%,rgb(234_40_69/0.28),transparent_55%)] p-3 shadow-2xl shadow-black/60 transition-[opacity,translate,scale,visibility] duration-300 ease-out md:hidden ${
+          open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-[0.97] opacity-0'
+        }`}
+      >
+        <ul className="px-3">
+          {navLinks.map((link) => (
+            <li key={link.href} className="border-b border-white/10">
+              <a
+                href={link.href}
+                className="group flex items-center justify-between py-4 text-2xl font-bold tracking-tight transition-colors active:text-primary-soft"
+              >
                 {link.label}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 24 24"
+                  className="size-5 fill-none stroke-primary stroke-2 transition-transform duration-300 group-active:translate-x-1"
+                >
+                  <path d="M4 12h16M14 6l6 6-6 6" />
+                </svg>
               </a>
             </li>
           ))}
         </ul>
-      )}
+        <a href="#contact" className="mt-4 block rounded-2xl bg-white py-4 text-center font-semibold text-black transition active:bg-white/85">
+          Contact
+        </a>
+      </div>
     </header>
   )
 }

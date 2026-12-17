@@ -45,7 +45,7 @@ export default function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-overlay" style={{ backgroundImage: noise }} />
 
         <div className="hero-content relative mx-auto flex w-full max-w-6xl flex-col justify-end px-6 pb-8 pt-24 sm:px-10">
-          {/* Text on the left, framed portrait on the right (above the text on phones) */}
+          {/* Text on the left, framed portrait on the right (desktop only) */}
           <div className="my-auto grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-12">
             <div>
               <p className="hero-fade inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-sm font-semibold">
@@ -84,14 +84,16 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Double glass frame, same style as the project screenshots */}
-            <div className="hero-fade order-first w-fit rounded-[20px] border border-white/20 bg-white/10 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_30px_60px_rgba(0,0,0,0.45)] lg:order-none lg:justify-self-center lg:rounded-[28px] lg:p-3">
+            {/* Double glass frame, same style as the project screenshots. Hidden below desktop size;
+                loading="lazy" means phones don't download the photo at all. */}
+            <div className="hero-fade hidden w-fit rounded-[28px] border border-white/20 bg-white/10 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_30px_60px_rgba(0,0,0,0.45)] lg:block lg:justify-self-center">
               <img
                 src={photo}
                 alt={hero.name.join(' ')}
                 width={960}
                 height={1280}
-                className="aspect-[4/5] h-36 w-auto rounded-[14px] border border-black/40 object-cover object-[50%_25%] lg:h-[min(50vh,25rem)] lg:rounded-[18px]"
+                loading="lazy"
+                className="aspect-[4/5] h-[min(50vh,25rem)] w-auto rounded-[18px] border border-black/40 object-cover object-[50%_25%]"
               />
             </div>
           </div>

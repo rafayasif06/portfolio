@@ -28,8 +28,8 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-28 sm:px-4 sm:pt-36">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface/60 px-6 py-20 sm:px-14 sm:py-28">
+    <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-16 sm:px-4 sm:pt-36">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface/60 px-5 py-14 sm:px-14 sm:py-28">
         <div
           aria-hidden
           className="ct-glow pointer-events-none absolute -bottom-1/2 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/30 blur-[140px]"
@@ -67,7 +67,7 @@ export default function Contact() {
             </a>
           </div>
 
-          <ul className="mt-16 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-12 grid gap-3 sm:mt-16 sm:grid-cols-3">
             {contact.links.map((link) => (
               <li key={link.label} className="ct-fade">
                 <a

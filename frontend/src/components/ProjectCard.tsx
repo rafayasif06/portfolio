@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useTransform, type MotionValue } from 'motion/react'
 import { gsap } from '../lib/gsap'
 import { noise } from '../lib/noise'
@@ -13,6 +13,9 @@ const tones = {
   red: 'linear-gradient(135deg, #8f1426 0%, #c4223b 50%, #8f1426 100%)',
   dark: 'linear-gradient(135deg, #111111 0%, #202020 50%, #111111 100%)',
 }
+
+// Small heading above each part of the bottom panel
+const label = 'flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-soft'
 
 type Props = {
   project: Project
@@ -31,7 +34,6 @@ export default function ProjectCard({ project, covered }: Props) {
   const showcase = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
   const light = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(0)
 
   // White circle that follows the mouse over the screenshot area (replaces the normal cursor)
   // (plain event handlers: they only run on mouse events, never during render)
@@ -47,15 +49,9 @@ export default function ProjectCard({ project, covered }: Props) {
     gsap.to(light.current, { opacity: visible ? 1 : 0, duration: 0.6 })
   }
 
-  const columns = [
-    { title: 'Overview', text: project.description || `Live website at ${domain(project.url)}.` },
-    { title: 'Tech stack', text: project.stack.length ? project.stack.join(', ') : 'Details coming soon.' },
-    { title: 'My role', text: project.role || 'Details coming soon.' },
-  ]
-
   return (
     <motion.article
-      className="project-card relative flex h-[calc(100vh-48px)] flex-col overflow-hidden rounded-[24px] [backface-visibility:hidden] [will-change:transform] sm:h-[calc(100vh-80px)]"
+      className="project-card relative flex h-[min(600px,calc(100svh-7rem))] flex-col overflow-hidden rounded-[24px] [backface-visibility:hidden] [will-change:transform] sm:h-[min(760px,calc(100svh-7rem))] lg:h-[calc(100vh-80px)]"
       style={{ background: tones[project.tone], scale, rotateX, rotateY, opacity, transformOrigin: '50% 0%' }}
     >
       {/* Top: title, description and framed screenshot */}
@@ -83,12 +79,12 @@ export default function ProjectCard({ project, covered }: Props) {
 
         <div className="relative z-10 flex h-full flex-col items-center px-6 pt-10 text-center sm:px-16">
           <h3 className="text-5xl tracking-tight sm:text-7xl">{project.name}</h3>
-          <p className="mt-3 max-w-2xl font-mono text-sm leading-relaxed text-white/90 sm:text-base">
-            {project.description || domain(project.url)}
+          <p className="mb-6 mt-3 max-w-2xl font-mono text-sm leading-relaxed text-white/90 sm:text-base lg:mb-0">
+            {domain(project.url)}
           </p>
 
           {/* Double glass frame around the screenshot, cut off by the bottom panel */}
-          <div className="mt-6 w-full max-w-4xl rounded-t-[28px] border border-b-0 border-white/20 bg-white/10 p-2 pb-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] sm:p-3 sm:pb-0">
+          <div className="mt-auto w-full max-w-4xl shrink-0 rounded-t-[28px] border border-b-0 border-white/20 bg-white/10 p-2 pb-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] sm:p-3 lg:mt-6 sm:pb-0">
             <div className="rounded-t-[22px] border border-b-0 border-white/15 bg-white/5 p-2 pb-0 sm:p-4 sm:pb-0">
               <img
                 src={project.image}
@@ -122,21 +118,35 @@ export default function ProjectCard({ project, covered }: Props) {
       {/* Black overlay that fades in while the next card covers this one */}
       <motion.div aria-hidden style={{ opacity: shade }} className="project-shade pointer-events-none absolute inset-0 z-[103] bg-black" />
 
-      {/* Bottom: three columns, the hovered one is highlighted */}
+      {/* Bottom: what the site is, and the tools it is built with */}
       <div
-        className="relative grid shrink-0 grid-cols-1 gap-6 px-8 py-6 sm:grid-cols-3 sm:gap-10 sm:px-14"
-        style={{ background: 'radial-gradient(circle at 75% 50%, rgba(40, 40, 40, 1), #191919 25%)' }}
+        className="relative grid shrink-0 gap-5 border-t border-white/10 px-6 py-6 sm:grid-cols-2 sm:gap-0 sm:px-0 sm:py-8"
+        style={{ background: 'radial-gradient(circle at 100% 0%, rgba(234, 40, 69, 0.16), transparent 45%), #141414' }}
       >
-        {columns.map((col, i) => (
-          <div
-            key={col.title}
-            onMouseEnter={() => setActive(i)}
-            className={`transition-colors duration-300 ${i === active ? 'text-white' : 'text-white/35'} ${i > 0 ? 'hidden sm:block' : ''}`}
-          >
-            <h4 className="text-xl font-medium sm:text-2xl">{col.title}</h4>
-            <p className="mt-2 font-mono text-sm leading-relaxed sm:text-base">{col.text}</p>
-          </div>
-        ))}
+        <div className="sm:px-10 lg:px-14">
+          <h4 className={label}>
+            <span aria-hidden className="h-px w-6 bg-primary" />
+            Overview
+          </h4>
+          <p className="mt-3 text-base leading-snug text-white/90 sm:text-lg lg:text-xl">{project.description}</p>
+        </div>
+
+        <div className="sm:border-l sm:border-white/10 sm:px-10 lg:px-14">
+          <h4 className={label}>
+            <span aria-hidden className="h-px w-6 bg-primary" />
+            Tech stack
+          </h4>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.stack.map((tool) => (
+              <li
+                key={tool}
+                className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-white/90 transition-colors duration-300 hover:border-primary/70 hover:bg-primary/15 sm:px-4 sm:py-2"
+              >
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </motion.article>
   )

@@ -18,19 +18,50 @@ export const hero = {
   github: 'https://github.com/rafayasif06',
 }
 
-export const services: { title: string; description: string; points?: string[]; tools: string[] }[] = [
+import frontendImg from '../assets/services/frontend.webp'
+import fullStackImg from '../assets/services/full-stack.webp'
+import webScrapingImg from '../assets/services/web-scraping.webp'
+import aiAutomationImg from '../assets/services/ai-automation.webp'
+
+// Photos: free-licence stock from Unsplash (links in content/site-plan.md)
+export const services: {
+  title: string
+  image: string
+  alt: string
+  description: string
+  points: string[] // four each, so every service has the same layout
+  tools: string[]
+}[] = [
   {
     title: 'Frontend & Web Animation',
+    image: frontendImg,
+    alt: 'Laptop showing code on a dark desk',
     description: 'Responsive sites, scroll animations and animated landing pages.',
-    tools: ['React', 'Next.js', 'Tailwind CSS', 'GSAP', 'ScrollTrigger', 'Framer Motion', 'Lottie', 'Anime.js'],
+    points: [
+      'Responsive layouts for phone, tablet and desktop',
+      'Scroll animations with GSAP and ScrollTrigger',
+      'Smooth UI motion with Framer Motion',
+      'Animated details with Anime.js and Lottie',
+    ],
+    tools: ['GSAP', 'Framer Motion', 'Anime.js', 'ScrollTrigger', 'Lottie', 'React', 'Next.js', 'Tailwind CSS'],
   },
   {
     title: 'Full-Stack Development',
-    description: 'Frontend, REST API and database, connected end to end.',
+    image: fullStackImg,
+    alt: 'Network cables plugged into a server',
+    description: 'Complete web apps: frontend, REST API and database, connected end to end.',
+    points: [
+      'Interfaces built with React and Next.js',
+      'REST APIs with Node.js, Express, FastAPI or Django',
+      'MongoDB and PostgreSQL databases',
+      'User login and protected routes with JWT',
+    ],
     tools: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'Django', 'MongoDB', 'PostgreSQL', 'REST APIs', 'JWT'],
   },
   {
     title: 'Web Scraping',
+    image: webScrapingImg,
+    alt: 'HTML code of a web page in browser developer tools',
     description: 'Turning website data into clean, structured datasets you can use.',
     points: [
       'Extract data from websites into clean tables',
@@ -42,11 +73,14 @@ export const services: { title: string; description: string; points?: string[]; 
   },
   {
     title: 'AI Automation',
+    image: aiAutomationImg,
+    alt: 'White robotic arm and hand',
     description: 'Saving hours on repetitive work with Python scripts and AI-powered workflows.',
     points: [
       'Automate repetitive tasks with Python scripts',
       'Connect apps and services through REST APIs',
       'Serve AI features through FastAPI endpoints',
+      'Automate browser tasks with Playwright',
     ],
     tools: ['Python', 'Playwright', 'FastAPI', 'REST APIs', 'Pandas'],
   },
@@ -93,21 +127,19 @@ import softbusesImg from '../assets/projects/softbuses.webp'
 import surescaleImg from '../assets/projects/surescalesolutions.webp'
 import w57Img from '../assets/projects/111w57.webp'
 
-// description, stack and role are still to be confirmed in content/profile.md — left empty on purpose.
-// Cards show "Details coming soon" for empty fields, so nothing made-up appears.
+// description says what each site is; stack was read from each live site's code.
 export const projects: {
   name: string
   url: string
   image: string
   description: string
   stack: string[]
-  role: string
   tone: 'dark' | 'red'
 }[] = [
-  { name: 'Focus Practice', url: 'https://www.focuspractice.co.uk/', image: focusPracticeImg, description: '', stack: [], role: '', tone: 'red' },
-  { name: 'SoftBuses', url: 'https://softbuses.com/', image: softbusesImg, description: '', stack: [], role: '', tone: 'dark' },
-  { name: 'SureScale Solutions', url: 'https://surescalesolutions.com/', image: surescaleImg, description: '', stack: [], role: '', tone: 'red' },
-  { name: '111 W 57', url: 'https://111w57.com/', image: w57Img, description: '', stack: [], role: '', tone: 'dark' },
+  { name: 'Focus Practice', url: 'https://www.focuspractice.co.uk/', image: focusPracticeImg, description: 'Website for a UK tax and accounting practice, with client sign-in.', stack: ['React', 'Tailwind CSS', 'Framer Motion', 'Django'], tone: 'red' },
+  { name: 'SoftBuses', url: 'https://softbuses.com/', image: softbusesImg, description: 'Company website for a software and AI automation agency.', stack: ['React', 'Tailwind CSS', 'Framer Motion', 'Anime.js'], tone: 'dark' },
+  { name: 'SureScale Solutions', url: 'https://surescalesolutions.com/', image: surescaleImg, description: 'Website for an agency that helps brands sell on Amazon, TikTok Shop and Shopify.', stack: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion'], tone: 'red' },
+  { name: '111 W 57', url: 'https://111w57.com/', image: w57Img, description: 'Website for 111 West 57th Street, a residential tower in New York.', stack: ['Nuxt (Vue)', 'Tailwind CSS', 'GSAP', 'Lenis'], tone: 'dark' },
 ]
 
 export const workflow = [

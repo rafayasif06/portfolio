@@ -56,26 +56,26 @@ export default function Experience() {
   )
 
   return (
-    <section id="experience" ref={root} className="relative py-28 sm:py-36">
-      <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+    <section id="experience" ref={root} className="relative py-20 sm:py-36">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 sm:gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div className="exp-intro self-start">
           <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Experience</p>
           <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">Where I&apos;ve worked</h2>
           <p className="mt-5 max-w-sm text-muted">Startup work and freelance projects, most recent first.</p>
         </div>
 
-        <div className="exp-list relative pl-10">
+        <div className="exp-list relative pl-7 sm:pl-10">
           {/* Timeline: grey track with a red fill animated on scroll */}
           <div aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-line">
             <div className="exp-line-fill h-full origin-top bg-primary" />
           </div>
 
-          <ol className="space-y-10">
+          <ol className="space-y-6 sm:space-y-10">
 
           {experience.map((job) => (
             <li key={job.company} className="exp-item relative">
-              <span aria-hidden className="exp-dot absolute -left-10 top-8 size-[15px] rounded-full border-2 border-bg bg-dim" />
-              <article className="exp-card rounded-3xl border border-white/10 bg-card/60 p-7 transition-colors hover:border-primary/50 sm:p-8">
+              <span aria-hidden className="exp-dot absolute -left-7 top-8 sm:-left-10 size-[15px] rounded-full border-2 border-bg bg-dim" />
+              <article className="exp-card rounded-3xl border border-white/10 bg-card/60 p-5 transition-colors hover:border-primary/50 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-2xl font-bold">{job.role}</h3>

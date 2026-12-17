@@ -56,7 +56,7 @@ export default function Workflow() {
   )
 
   return (
-    <section id="workflow" ref={root} className="relative overflow-hidden py-28 lg:flex lg:h-screen lg:items-center lg:py-0">
+    <section id="workflow" ref={root} className="relative overflow-hidden py-20 sm:py-28 lg:flex lg:h-screen lg:items-center lg:py-0">
       {/* Faint red glow in the corner */}
       <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 size-[520px] rounded-full bg-primary/15 blur-[120px]" />
 
@@ -82,11 +82,11 @@ export default function Workflow() {
 
         <div>
           {/* Steps: stacked in one spot on desktop (the timeline crossfades them), a plain list on mobile */}
-          <ol className="relative grid gap-8 lg:block lg:h-64">
+          <ol className="relative grid gap-4 sm:gap-8 lg:block lg:h-64">
             {workflow.map((step, i) => (
               <li
                 key={step.title}
-                className="wf-step rounded-3xl border border-white/10 bg-card/60 p-8 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
+                className="wf-step rounded-3xl border border-white/10 bg-card/60 p-6 sm:p-8 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
               >
                 <span className="font-mono text-sm text-primary-soft">
                   Step {pad(i + 1)} / {pad(workflow.length)}

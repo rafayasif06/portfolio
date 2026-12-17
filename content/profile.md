@@ -17,12 +17,12 @@ Sections follow the site order. `_to confirm_` = ask Rafay, never guess.
 
 ## 2. Services
 
-| Service | What I do | Tools |
-|---|---|---|
-| Frontend & Web Animation | Responsive sites, scroll animations, animated landing pages | React, Next.js, Tailwind CSS, GSAP, ScrollTrigger, Framer Motion, Lottie, Anime.js |
-| Full-Stack Development | Frontend, REST API and database, connected end to end | React, Next.js, Node.js, Express, FastAPI, Django, MongoDB, PostgreSQL, REST APIs, JWT |
-| Web Scraping | Collecting structured data from websites | Python, Playwright, BeautifulSoup, Pandas, NumPy |
-| AI Automation | Automating repetitive tasks with Python and AI tools | Python, Playwright, FastAPI, REST APIs, Pandas |
+| Service | What I do | Points | Tools |
+|---|---|---|---|
+| Frontend & Web Animation | Responsive sites, scroll animations, animated landing pages | Responsive layouts for phone, tablet and desktop; scroll animations with GSAP and ScrollTrigger; smooth UI motion with Framer Motion; animated details with Anime.js and Lottie | GSAP, Framer Motion, Anime.js, ScrollTrigger, Lottie, React, Next.js, Tailwind CSS |
+| Full-Stack Development | Complete web apps: frontend, REST API and database, connected end to end | Interfaces built with React and Next.js; REST APIs with Node.js, Express, FastAPI or Django; MongoDB and PostgreSQL databases; user login and protected routes with JWT | React, Next.js, Node.js, Express, FastAPI, Django, MongoDB, PostgreSQL, REST APIs, JWT |
+| Web Scraping | Turning website data into clean, structured datasets | Extract data into clean tables; clean and organize with Pandas; export to CSV, Excel or JSON; reusable scripts | Python, Playwright, BeautifulSoup, Pandas, NumPy |
+| AI Automation | Saving hours on repetitive work with Python scripts and AI-powered workflows | Automate repetitive tasks; connect apps through REST APIs; serve AI features through FastAPI; automate browser tasks with Playwright | Python, Playwright, FastAPI, REST APIs, Pandas |
 
 ## 3. Experience
 
@@ -51,14 +51,16 @@ Sections follow the site order. `_to confirm_` = ask Rafay, never guess.
 
 Only these four appear on the site.
 
-| # | Project | Link | Stack | My role |
+| # | Project | Link | Stack | What it is |
 |---|---|---|---|---|
-| 1 | Focus Practice | https://www.focuspractice.co.uk/ | _to confirm_ | _to confirm_ |
-| 2 | SoftBuses | https://softbuses.com/ | _to confirm_ | _to confirm_ |
-| 3 | SureScale Solutions | https://surescalesolutions.com | _to confirm_ | _to confirm_ |
-| 4 | 111 W 57 | https://111w57.com/ | _to confirm_ | _to confirm_ |
+| 1 | Focus Practice | https://www.focuspractice.co.uk/ | React, Tailwind CSS, Framer Motion, Django | Website for a UK tax and accounting practice, with client sign-in |
+| 2 | SoftBuses | https://softbuses.com/ | React, Tailwind CSS, Framer Motion, Anime.js | Company website for a software and AI automation agency |
+| 3 | SureScale Solutions | https://surescalesolutions.com | Next.js, React, Tailwind CSS, Framer Motion | Website for an agency that helps brands sell on Amazon, TikTok Shop and Shopify |
+| 4 | 111 W 57 | https://111w57.com/ | Nuxt (Vue), Tailwind CSS, GSAP, Lenis | Website for 111 West 57th Street, a residential tower in New York |
 
-Per project still needed: one-line description, 2–3 things I built, stack, role, year.
+Stacks were read from the live sites' code (Dec 2026).
+"My role" was removed from the cards at the owner's request.
+111 W 57: the site footer says "Site by Outpost"; I worked on it (confirmed by owner); which part is _to confirm_.
 
 ## 5. Workflow
 

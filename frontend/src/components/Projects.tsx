@@ -17,12 +17,14 @@ function StackedCard({ index }: { index: number }) {
   // (even when the pinned sections above change the page height).
   useMotionValueEvent(scrollY, 'change', () => {
     if (!gap.current) return
-    covered.set(clamp(1 - gap.current.getBoundingClientRect().bottom / window.innerHeight))
+    // On phones and tablets the cards rest lower (top-22 = 88px, under the header), so "fully covered" comes sooner
+    const rest = window.innerWidth < 1024 ? 88 : 0
+    covered.set(clamp((window.innerHeight - gap.current.getBoundingClientRect().bottom) / (window.innerHeight - rest)))
   })
 
   return (
     <Fragment>
-      <div className="project-wrap sticky top-6 [perspective:500px] sm:top-10">
+      <div className="project-wrap sticky top-22 [perspective:500px] lg:top-10">
         <ProjectCard project={projects[index]} covered={covered} />
       </div>
       {/* A separate element, not a margin: a margin makes sticky cards let go too early */}
@@ -33,13 +35,13 @@ function StackedCard({ index }: { index: number }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-28 sm:py-36">
+    <section id="projects" className="relative py-20 sm:py-36">
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary">// Projects</p>
         <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">Selected work</h2>
       </div>
 
-      <div className="mx-auto mt-14 max-w-6xl px-3 sm:px-6">
+      <div className="mx-auto mt-10 max-w-6xl px-3 sm:mt-14 sm:px-6">
         {projects.map((project, i) => (
           <StackedCard key={project.name} index={i} />
         ))}

@@ -14,7 +14,7 @@ Frontend only: a static site with no backend.
 
 Hero → Services → Experience → Projects → Workflow → Skills → Contact
 
-- Pinned horizontal scroll (Services), pinned timeline (Experience)
+- List with photos that change on hover, or open on tap on phones (Services), pinned timeline (Experience)
 - Stacking 3D cards (Projects), step-by-step pinned workflow
 - Dark theme inspired by nestjs.com
 

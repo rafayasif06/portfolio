@@ -62,4 +62,4 @@ npm run lint       # oxlint
 All sections built: Header, Hero, Services, Experience, Projects, Workflow, Skills, Contact, Footer.
 
 - frontend: builds and lints clean.
-- Still to confirm: project descriptions/stack/role, job end dates.
+- Still to confirm: job end dates.
