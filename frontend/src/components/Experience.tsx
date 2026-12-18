@@ -72,7 +72,7 @@ export default function Experience() {
 
         <div className="exp-list relative sm:pl-10">
           {/* Timeline: grey track with a red fill animated on scroll */}
-          <div aria-hidden className="absolute bottom-2 left-[7px] top-2 hidden w-px bg-line sm:block">
+          <div aria-hidden className="absolute bottom-2 left-1.75 top-2 hidden w-px bg-line sm:block">
             <div className="exp-line-fill h-full origin-top bg-primary" />
           </div>
 
