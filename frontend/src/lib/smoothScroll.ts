@@ -5,7 +5,9 @@ import { gsap, ScrollTrigger } from './gsap'
 export function startSmoothScroll() {
   // lerp: how quickly the page catches up with the wheel (lower = softer, but below ~0.07 it feels laggy)
   // wheelMultiplier: distance per wheel tick
-  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.85 })
+  // respectReducedMotion: false, because Lenis would otherwise make every nav link jump instantly
+  // when the system has "reduce motion" on. The owner wants the glide everywhere.
+  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.85, respectReducedMotion: false })
 
   lenis.on('scroll', ScrollTrigger.update)
   const tick = (time: number) => lenis.raf(time * 1000)

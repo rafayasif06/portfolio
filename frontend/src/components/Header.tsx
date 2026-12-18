@@ -27,17 +27,19 @@ export default function Header() {
   }, [open])
 
   return (
-    // Every tap in here closes the menu: the links, the bar and the full-screen layer behind it
-    <header onClick={() => setOpen(false)} className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4">
+    // Every tap in here closes the menu: the links, the bar and the full-screen layer behind it.
+    // pointer-events-none: the header box is as tall as the hidden menu, so without it it would
+    // swallow taps on the page under it. Only the bar, menu and dark layer take taps.
+    <header onClick={() => setOpen(false)} className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-4">
       {/* Dark layer over the whole page while the menu is open. It also stops taps from reaching the page. */}
       <div
         aria-hidden
-        className={`fixed inset-0 touch-none bg-black/70 transition-[opacity,visibility] duration-300 md:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+        className={`pointer-events-auto fixed inset-0 touch-none bg-black/70 transition-[opacity,visibility] duration-300 md:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
       />
 
       <nav
         aria-label="Main"
-        className={`relative mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
+        className={`pointer-events-auto relative mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
           scrolled
             ? 'mt-3 h-14 max-w-4xl rounded-full border border-white/10 bg-[#0b0b0b]/80 px-5 shadow-lg shadow-black/40 backdrop-blur-xl'
             : 'mt-3 h-20 max-w-6xl border border-transparent px-6 sm:mt-4 sm:px-10'
@@ -90,7 +92,7 @@ export default function Header() {
 
       <div
         id="mobile-menu"
-        className={`relative mx-auto mt-2 max-h-[calc(100svh-6.5rem)] max-w-4xl origin-top overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-surface bg-[radial-gradient(circle_at_100%_0%,rgb(234_40_69/0.28),transparent_55%)] p-3 shadow-2xl shadow-black/60 transition-[opacity,translate,scale,visibility] duration-300 ease-out md:hidden ${
+        className={`pointer-events-auto relative mx-auto mt-2 max-h-[calc(100svh-6.5rem)] max-w-4xl origin-top overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-surface bg-[radial-gradient(circle_at_100%_0%,rgb(234_40_69/0.28),transparent_55%)] p-3 shadow-2xl shadow-black/60 transition-[opacity,translate,scale,visibility] duration-300 ease-out md:hidden ${
           open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-[0.97] opacity-0'
         }`}
       >

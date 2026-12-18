@@ -16,7 +16,9 @@ export default function Workflow() {
       mm.add('(min-width: 1024px)', () => {
         const steps = gsap.utils.toArray<HTMLElement>('.wf-step')
         const segments = gsap.utils.toArray<HTMLElement>('.wf-segment')
-        gsap.set(steps.slice(1), { autoAlpha: 0, y: 60 })
+        // Boxes sit in a clipped frame: the next one waits just below it, out of sight
+        // 110 instead of 100 leaves a gap (10% of a box, about 32px) between the two boxes as they slide
+        gsap.set(steps.slice(1), { yPercent: 110 })
 
         const tl = gsap.timeline({
           defaults: { ease: 'power2.inOut', duration: 0.6 },
@@ -36,8 +38,10 @@ export default function Workflow() {
           // Each step rests for 0.4, then changes over 0.6. The rest replaces snapping,
           // so the page never moves on its own.
           const at = i - 1 + 0.4
-          tl.to(steps[i - 1], { autoAlpha: 0, y: -60 }, at)
-            .to(step, { autoAlpha: 1, y: 0 }, at)
+          // The old box slides all the way up and out while the new one slides all the way in,
+          // so two boxes never overlap
+          tl.to(steps[i - 1], { yPercent: -110 }, at)
+            .to(step, { yPercent: 0 }, at)
             .to('.wf-numbers', { yPercent: (-100 / workflow.length) * i }, at) // big number rolls up
             .to(segments[i], { scaleX: 1 }, at)
             .to(`.wf-label-${i}`, { color: '#ffffff' }, at)
@@ -79,7 +83,7 @@ export default function Workflow() {
 
         <div>
           {/* Steps: stacked in one spot on desktop (the timeline crossfades them), a compact list on mobile */}
-          <ol className="relative lg:block lg:h-80">
+          <ol className="relative lg:block lg:h-80 lg:overflow-hidden lg:rounded-3xl">
             {workflow.map((step, i) => (
               <li
                 key={step.title}
