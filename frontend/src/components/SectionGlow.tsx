@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { skipFrame } from '../lib/canvasPace'
 
 /** One glow: where it sits (0–1 of the section), its size (share of the section width),
  *  how far and how fast it drifts, and which red it uses. */
@@ -75,12 +76,13 @@ export default function SectionGlow({ variant = 0 }: { variant?: number }) {
     }
 
     const loop = (now: number) => {
+      frame = requestAnimationFrame(loop)
+      if (skipFrame(now, last)) return
       const seconds = last ? Math.min((now - last) / 1000, 0.1) : 0
       last = now
       // Slow, no flashes: reduced motion keeps it, at a third of the speed
       time += seconds * (reduced.matches ? 0.35 : 1)
       draw()
-      frame = requestAnimationFrame(loop)
     }
 
     const sizer = new ResizeObserver(() => {

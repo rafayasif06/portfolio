@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { skipFrame } from '../lib/canvasPace'
 
 const vertex = `
 attribute vec2 position;
@@ -136,6 +137,8 @@ export default function GradientFlow({ className = '', quiet = false }: { classN
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
     const loop = (now: number) => {
+      frame = requestAnimationFrame(loop)
+      if (skipFrame(now, last)) return
       // No flashes or fast movement, so reduced motion gets the same drift at a third of the speed
       const seconds = Math.min(now - last, 50) / 1000
       time += seconds * (reduced.matches ? 0.35 : 1)
@@ -145,7 +148,6 @@ export default function GradientFlow({ className = '', quiet = false }: { classN
       current.y += (target.y - current.y) * ease
       current.presence += (target.presence - current.presence) * ease * 0.6
       draw()
-      frame = requestAnimationFrame(loop)
     }
 
     // Listens on the window because the text sits on top of the canvas. Touch is ignored: there is no hover.

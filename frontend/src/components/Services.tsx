@@ -55,13 +55,22 @@ export default function Services() {
 
   useGSAP(
     () => {
-      // Rows and photo rise into place, tied to the scroll position
-      gsap.utils.toArray<HTMLElement>('.service-reveal').forEach((el) => {
-        gsap.from(el, {
-          y: 60,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 75%', scrub: 0.8 },
+      const mm = gsap.matchMedia()
+      // Desktop: rows and photo rise into place, tied to the scroll position
+      mm.add('(min-width: 1024px)', () => {
+        gsap.utils.toArray<HTMLElement>('.service-reveal').forEach((el) => {
+          gsap.from(el, {
+            y: 60,
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 75%', scrub: 0.8 },
+          })
+        })
+      })
+      // Phones: a short fade, once. Rows that keep moving after the finger stops make scrolling feel laggy.
+      mm.add('(max-width: 1023px)', () => {
+        gsap.utils.toArray<HTMLElement>('li.service-reveal').forEach((el) => {
+          gsap.from(el, { opacity: 0, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 95%' } })
         })
       })
     },

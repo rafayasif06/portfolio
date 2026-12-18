@@ -18,8 +18,11 @@ export default function Hero() {
           .timeline({ defaults: { ease: 'power4.out' } })
           .from('.hero-line', { yPercent: 130, duration: 1.1, stagger: 0.12 })
           .from('.hero-fade', { y: 20, opacity: 0, duration: 0.8, stagger: 0.08 }, '-=0.6')
+      })
 
-        // 2. On scroll: the card shrinks and its content drifts up while the next section arrives
+      // 2. Desktop, on scroll: the card shrinks and its content drifts up while the next section arrives.
+      // Not on phones: there the text visibly outran the page and left an empty card behind.
+      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
         gsap.to('.hero-card', {
           scale: 0.9,
           borderRadius: 48,
@@ -42,7 +45,7 @@ export default function Hero() {
       {/* Dark rounded card: slowly flowing red light with fine grain (CSS gradient = fallback) */}
       <div className="hero-card relative flex flex-1 overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(90%_80%_at_100%_0%,#5c0c19_0%,#22060b_45%,#050303_80%)]">
         <GradientFlow className="absolute inset-0 size-full" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-overlay" style={{ backgroundImage: noise }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden opacity-[0.12] mix-blend-overlay lg:block" style={{ backgroundImage: noise }} />
 
         <div className="hero-content relative mx-auto flex w-full max-w-6xl flex-col justify-end px-6 pb-8 pt-24 sm:px-10">
           {/* Text on the left, framed portrait on the right (desktop only) */}

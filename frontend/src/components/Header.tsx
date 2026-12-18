@@ -41,7 +41,7 @@ export default function Header() {
         aria-label="Main"
         className={`pointer-events-auto relative mx-auto flex items-center justify-between transition-all duration-500 ease-out ${
           scrolled
-            ? 'mt-3 h-14 max-w-4xl rounded-full border border-white/10 bg-[#0b0b0b]/80 px-5 shadow-lg shadow-black/40 backdrop-blur-xl'
+            ? 'mt-3 h-14 max-w-4xl rounded-full border border-white/10 bg-[#0b0b0b]/95 px-5 shadow-lg shadow-black/40 lg:bg-[#0b0b0b]/80 lg:backdrop-blur-xl'
             : 'mt-3 h-20 max-w-6xl border border-transparent px-6 sm:mt-4 sm:px-10'
         }`}
       >
