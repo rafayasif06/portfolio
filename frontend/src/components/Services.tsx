@@ -3,6 +3,7 @@ import type { TransitionEvent } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { services } from '../data/profile'
 import Tag from './Tag'
+import SectionGlow from './SectionGlow'
 
 type Service = (typeof services)[number]
 
@@ -95,7 +96,8 @@ export default function Services() {
   }
 
   return (
-    <section id="services" ref={root} className="py-14 sm:py-24 lg:py-32">
+    <section id="services" ref={root} className="relative py-14 sm:py-24 lg:py-32">
+      <SectionGlow variant={0} />
       <div className="mx-auto w-full max-w-6xl px-6">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Services</p>
         <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">What I can build for you</h2>

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { workflow } from '../data/profile'
+import SectionGlow from './SectionGlow'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -61,6 +62,7 @@ export default function Workflow() {
 
   return (
     <section id="workflow" ref={root} className="relative overflow-hidden py-14 sm:py-28 lg:flex lg:h-screen lg:items-center lg:py-0">
+      <SectionGlow variant={0} />
       <div className="relative mx-auto grid w-full max-w-6xl gap-6 px-6 sm:gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Workflow</p>
@@ -83,11 +85,11 @@ export default function Workflow() {
 
         <div>
           {/* Steps: stacked in one spot on desktop (the timeline crossfades them), a compact list on mobile */}
-          <ol className="relative lg:block lg:h-80 lg:overflow-hidden lg:rounded-3xl">
+          <ol className="relative lg:block lg:h-64 lg:overflow-hidden lg:rounded-3xl">
             {workflow.map((step, i) => (
               <li
                 key={step.title}
-                className="wf-step group relative flex gap-4 pb-6 last:pb-0 lg:rounded-3xl lg:border lg:border-white/10 lg:bg-card/60 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:p-12"
+                className="wf-step group relative flex gap-4 pb-6 last:pb-0 lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-center lg:rounded-3xl lg:bg-gradient-to-br lg:from-[#1d1d1d]/85 lg:to-[#0a0a0a]/85 lg:p-10 lg:soft-border"
               >
                 {/* Phone / tablet: a short numbered list, joined by a thin line */}
                 <span aria-hidden className="absolute bottom-0 left-[19px] top-10 w-px bg-primary/30 group-last:hidden lg:hidden" />
@@ -98,8 +100,8 @@ export default function Workflow() {
                   {pad(i + 1)}
                 </span>
                 <div>
-                  <h3 className="text-lg font-bold tracking-tight sm:text-2xl lg:text-6xl">{step.title}</h3>
-                  <p className="max-w-md text-sm leading-snug text-white/75 sm:text-base lg:mt-6 lg:text-2xl lg:leading-snug">{step.text}</p>
+                  <h3 className="text-lg font-bold tracking-tight sm:text-2xl lg:text-5xl">{step.title}</h3>
+                  <p className="max-w-md text-sm leading-snug text-white/75 sm:text-base lg:mt-4 lg:text-xl lg:leading-snug">{step.text}</p>
                 </div>
               </li>
             ))}

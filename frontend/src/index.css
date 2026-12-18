@@ -2,7 +2,7 @@
 
 /* Colors from nestjs.com — see content/site-plan.md */
 @theme {
-  --color-bg: #050303;
+  --color-bg: #000000;
   --color-surface: #0b0b0b;
   --color-card: #181818;
   --color-card-hover: #1e1c1c;
@@ -23,4 +23,19 @@ body {
 
 ::selection {
   @apply bg-primary text-white;
+}
+
+/* Thin border that fades from red (top left) to almost nothing and back to a hint of red (bottom right).
+   A 1px gradient ring: the mask cuts the middle out, leaving only the edge. */
+@utility soft-border {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgb(234 40 69 / 0.75), rgb(255 255 255 / 0.12) 35%, rgb(255 255 255 / 0.04) 65%, rgb(234 40 69 / 0.35));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
 }

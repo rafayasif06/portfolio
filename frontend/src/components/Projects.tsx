@@ -2,6 +2,7 @@ import { Fragment, useRef } from 'react'
 import { useMotionValue, useMotionValueEvent, useScroll } from 'motion/react'
 import { projects } from '../data/profile'
 import ProjectCard from './ProjectCard'
+import SectionGlow from './SectionGlow'
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 
@@ -36,6 +37,7 @@ function StackedCard({ index }: { index: number }) {
 export default function Projects() {
   return (
     <section id="projects" className="relative py-14 sm:py-28">
+      <SectionGlow variant={2} />
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Projects</p>
         <h2 className="mt-2 text-4xl font-extrabold tracking-tight sm:mt-3 sm:text-6xl lg:text-7xl">Selected work</h2>

@@ -69,6 +69,18 @@ void main() {
   vec3 color = mix(vec3(0.020, 0.012, 0.012), vec3(0.47, 0.06, 0.125), smoothstep(0.0, 0.55, light));
   color = mix(color, vec3(0.918, 0.157, 0.271), smoothstep(0.4, 1.05, light));
 
+  if (quiet < 0.5) {
+    // Color animation: patches of a second color drift through the light. The color itself
+    // slowly cycles magenta -> warm orange -> magenta, so the red never looks the same twice.
+    vec3 magenta = vec3(0.72, 0.08, 0.42);
+    vec3 orange = vec3(1.0, 0.38, 0.16);
+    vec3 accent = mix(magenta, orange, 0.5 + 0.5 * sin(time * 0.5));
+    float wave = noise(uv * vec2(1.6, 2.2) + vec2(time * 0.14, -time * 0.09));
+    // Only where there is light, and mostly on the right, so the text side stays calm
+    float tint = smoothstep(0.3, 0.75, wave) * smoothstep(0.05, 0.45, light) * smoothstep(0.15, 0.8, uv.x);
+    color = mix(color, accent, tint * 0.8);
+  }
+
   // Tiny random offset per pixel hides visible steps in the dark gradient
   color += (hash(gl_FragCoord.xy) - 0.5) / 128.0;
   gl_FragColor = vec4(color, 1.0);

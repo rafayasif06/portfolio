@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import GradientFlow from './components/GradientFlow'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Services from './components/Services'
@@ -16,8 +15,6 @@ export default function App() {
 
   return (
     <>
-      {/* One light behind every section; cards are slightly see-through so it shows in them too */}
-      <GradientFlow quiet className="fixed inset-x-0 top-0 -z-10 h-lvh w-full" />
       <Header />
       {/* clip: nothing inside can make the page wider than the screen (hidden would break the sticky project cards) */}
       <main className="overflow-x-clip">

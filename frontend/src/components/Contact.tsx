@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { contact } from '../data/profile'
+import SectionGlow from './SectionGlow'
 
 const headline = ["Let's build", 'something great.']
 
@@ -29,6 +30,7 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={root} className="relative overflow-hidden px-3 pb-6 pt-8 sm:px-4 sm:pt-20">
+      <SectionGlow variant={2} />
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-surface/60 px-5 py-14 sm:px-14 sm:py-24">
         <div
           aria-hidden

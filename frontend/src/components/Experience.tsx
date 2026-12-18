@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { experience } from '../data/profile'
 import Tag from './Tag'
+import SectionGlow from './SectionGlow'
 
 export default function Experience() {
   const root = useRef<HTMLElement>(null)
@@ -61,6 +62,7 @@ export default function Experience() {
 
   return (
     <section id="experience" ref={root} className="relative py-14 sm:py-28">
+      <SectionGlow variant={1} />
       <div className="mx-auto grid max-w-6xl gap-6 px-6 sm:gap-14 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div className="exp-intro self-start">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Experience</p>

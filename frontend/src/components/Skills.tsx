@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { skills } from '../data/profile'
 import Tag from './Tag'
+import SectionGlow from './SectionGlow'
 
 export default function Skills() {
   const root = useRef<HTMLElement>(null)
@@ -27,6 +28,7 @@ export default function Skills() {
 
   return (
     <section id="skills" ref={root} className="relative overflow-hidden py-14 sm:py-28">
+      <SectionGlow variant={1} />
       <div className="mx-auto max-w-6xl px-6">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base text-primary">// Skills</p>
         <h2 className="mt-2 text-4xl font-extrabold tracking-tight sm:mt-3 sm:text-6xl lg:text-7xl">Tools I work with</h2>
